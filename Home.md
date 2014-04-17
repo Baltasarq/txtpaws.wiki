@@ -1209,43 +1209,18 @@ espacio de nombres del juego. As&iacute;, si en el vocabulario del
 juego (secci&oacute;n /VOC) hay una entrada del tipo:
 
 <p>
-<code>
-/VOC
-<br>
-
-
+<pre>
+<b>/VOC</b>
 ; ... m&aacute;s cosas
-<br>
-
-
-  cuchillo noun 2
-<br>
-
-
+&nbsp;&nbsp;&nbsp;&nbsp;cuchillo noun 2
 ; ... m&aacute;s cosas
-</code>
+</pre>
 </p>
 
 
 <p>
 ... entonces el identificador <code>_voc_cuchillo</code> estar&aacute; disponible, y ser&aacute; sustitu&iacute;do, cuando se encuentre, por el valor 2.
 </p>
-
-
-<p>
-</p>
-
-
-<p>
-
-
-
-</p>
-
-
-<p>
-</p>
-
 
 <h2>Compilaci&oacute;n condicional</h2>
 
@@ -1261,44 +1236,16 @@ baja resoluci&oacute;n. Por ejemplo, en la secci&oacute;n DEF:
 
 
 <p>
-<code>
-<br>
-
-
+<pre>
 #define const ALTA_RES
-<br>
-
-
-
-<br>
-
-
 #ifdef ALTA_RES
-<br>
-
-
-&nbsp;&nbsp;#define grf intro_ar.jpg = 1
-<br>
-
-
+&nbsp;&nbsp;&nbsp;&nbsp;#define grf intro_ar.jpg = 1
 #else
-<br>
-
-
-&nbsp;&nbsp;#define grf intro_br.jpg = 1
-<br>
-
-
+&nbsp;&nbsp;&nbsp;&nbsp;#define grf intro_br.jpg = 1
 #endif
-<br>
-
-
-/CTL
-<br>
-
-
+<b>/CTL</b>
 ; ... m&aacute;s cosas
-</code>
+</pre>
 </p>
 
 
@@ -1776,13 +1723,8 @@ identificados empleados por el usuario, de manera que no puedan
 coincidir con un condacto o una palabra de vocabulario.</td></tr>
 
 
-
-
-
-
-
-
-  
+<td style="text-align: left;" valign="middle">Versi&oacute;n 1.27</td><td style="text-align: justify;" valign="middle">Correcci&oacute;n de errores.
+</td></tr>
   
   </tbody>
 </table>
@@ -1798,39 +1740,7 @@ coincidir con un condacto o una palabra de vocabulario.</td></tr>
 
 <p>
 </p>
-
-
-<h2>Licencias y otras yerbas</h2>
-
-
-
-<h3>Licencia</h3>
-
-
-
-Este programa se entrega tal cu&aacute;l est&aacute;. No se admitir&aacute; ning&uacute;n tipo de reclamaci&oacute;n
-respecto al funcionamiento del mismo, incluyendo especialmente cualquier da&ntilde;o,
-f&iacute;sico, moral o material que pudiera derivarse.
-Este programa es <i>GPL</i>.
-&Eacute;sto quiere decir que puede ser copiado,
-utilizado, e incluso, modificado, libremente, si bien se
-agradecer&aacute; el contactar con el autor para
-que autorice una modificaci&oacute;n (y que, de ser &uacute;til,
-probablemente prefiera hacerla &eacute;l mismo, o, en su caso, incorporarla al proyecto). En caso de no recibir
-autorizaci&oacute;n, o de no poder
-contactar con el autor, se agradecer&iacute;a en gran medida cambiar el
-nombre del programa,
-e indicar expresamente, en cualquier caso, que se ha utilizado como
-base
-el c&oacute;digo fuente de <i>txtPAWS</i>, de Baltasar, 
-con e.mail <i>baltasarq@yahoo.es</i>
-y p&aacute;gina web <i>http://caad.mine.nu/baltasarq/</i>,
-en un lugar visible de la documentaci&oacute;n.
-<br>
-
-
-La principal restricci&oacute;n de la <a href="http://www.gnu.org/licenses/gpl.txt">licencia GPL</a> es que "cualquier cosa" que se haga con este c&oacute;digo deber&aacute; seguir siendo GPL.
-<h3>Bugs y dudas</h3>
+<h2>Bugs y dudas</h2>
 
 
 
@@ -1849,7 +1759,7 @@ Para cualquier duda o bug encontrado:<br>
 
 
 
-        <a href="mailto:baltasarq@yahoo.es">Baltasar</a>
+        <a href="mailto:baltasarq@gmail.com">Baltasar</a>
 
 </p>
 
