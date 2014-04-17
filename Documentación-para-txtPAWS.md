@@ -15,14 +15,7 @@ aprender a hacer aventuras en PAWS con &eacute;l.
 </p>
 
 
-<p>
-</p>
-
-
 <h2>Para empezar r&aacute;pidamente ...</h2>
-
-
-
 <p>
 txtPAWS permite definir identificadores (otro nombre es <i>etiquetas</i>,
 usa el que prefieras)
@@ -40,7 +33,7 @@ puede aprovecharse para definir un nuevo identificador. Por ejemplo:
 
 
 <p>
-<code>
+<pre>
 <br>
 
 
@@ -219,7 +212,7 @@ _  _  AT lIntro
 &nbsp;&nbsp;&nbsp;&nbsp;DONE
 
 
-</code>
+</pre>
 </p>
 
 
