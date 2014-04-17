@@ -34,184 +34,47 @@ puede aprovecharse para definir un nuevo identificador. Por ejemplo:
 
 <p>
 <pre>
-<br>
+<b>/LTX</b>
 
-
-/LTX
-<br>
-
-
-/0 = lIntro
-<br>
-
-
+<b>/0</b> = lIntro
 &iexcl;Bienvenido a CutreAventura! ... divi&eacute;rtete ,,,
-<br>
 
-
-/1 = lCasa
-<br>
-
-
+<b>/1</b> = lCasa
 Una casa ...
-<br>
-
-
-
-<br>
-
-
-/2 = lBosque(bosque.jpg, bosque.mod)
-<br>
-
-
+<b>/2</b> = lBosque(bosque.jpg, bosque.mod)
 Un bosque oscuro y tenebroso ...
-<br>
-
-
-
-<br>
-
-
-/3 = lPozo(pozo.jpg)
-<br>
-
-
+<b>/3</b> = lPozo(pozo.jpg)
 Un pozo oscuro y tenebroso ...
-<br>
-
-
-
-<br>
-
-
-/4 = lPrado(prado.mod)
-<br>
-
-
+<b>/4</b> = lPrado(prado.mod)
 Un verde prado se extiende a tus pies.
-<br>
-
-
-Te sientes extasiado por la m&uacute;sica que
-<br>
-
-
-puede oirse brotando de un &aacute;rbol ...
-<br>
-
+Te sientes extasiado por la m&uacute;sica que puede oirse brotando de un &aacute;rbol ...
 
 ; m&aacute;s cosas ...
-<br>
-
-
-
-<br>
-
-
-/OTX
-<br>
-
-
-/1 = oLlave
-<br>
-
+<b>/OTX</b>
+<b>/1</b> = oLlave
 
 ; m&aacute;s cosas ...
-<br>
-
-
-
-<br>
-
-
-/MSG
-<br>
-
-
-/1 = mCasa
-<br>
-
-
+<b>/MSG</b>
+<b>/1</b> = mCasa
 S&iacute;, es una casa
-<br>
-
-
-
-<br>
-
-
-/2 = mLlave
-<br>
-
-
+<b>/2</b> = mLlave
 No puedes coger la llave, porque es rosa.
-<br>
-
 
 ; m&aacute;s cosas ...
-<br>
-
-
-
-<br>
-
-
-/PRO 0
-<br>
-
-
+<b>/PRO</b> 0
 EXAMINA CASA AT lCasa 
-<br>
-
-
 &nbsp;&nbsp;&nbsp;&nbsp;MESSAGE mCasa
-<br>
-
-
 &nbsp;&nbsp;&nbsp;&nbsp;DONE
-<br>
-
-
 COGE LLAVE PRESENT oLlave
-<br>
-
-
 &nbsp;&nbsp;&nbsp;&nbsp;MESSAGE mLlave
-<br>
-
-
 &nbsp;&nbsp;&nbsp;&nbsp;DONE
-<br>
 
-
-
-<br>
-
-
-/PRO 1
-<br>
-
-
+<b>/PRO</b> 1
 _  _  AT lIntro
-<br>
-
-
 &nbsp;&nbsp;&nbsp;&nbsp;ANYKEY
-<br>
-
-
 &nbsp;&nbsp;&nbsp;&nbsp;GOTO lCasa
-<br>
-
-
 &nbsp;&nbsp;&nbsp;&nbsp;DESC
-<br>
-
-
 &nbsp;&nbsp;&nbsp;&nbsp;DONE
-
-
 </pre>
 </p>
 
@@ -225,7 +88,7 @@ de &iacute;tem de SCE PAWS;
 
 <p>
 <code>
-/n = id_localidad[([id_dibujo | id_sonido] [, [id_dibujo | id_sonido]])]
+<b>/n</b> = id_localidad[([id_dibujo | id_sonido] [, [id_dibujo | id_sonido]])]
 </code>
 </p>
 
@@ -272,64 +135,25 @@ los n&uacute;meros a los que se corresponden, quedando as&iacute;:
 
 
 <p>
-<code>
-<br>
-
-
-/PRO 0
-<br>
-
-
-EXAMINA CASA AT 1
-<br>
-
-
-&nbsp;&nbsp;MESSAGE 1
-<br>
-
-
-&nbsp;&nbsp;DONE
-<br>
-
-
-COGE LLAVE PRESENT 1
-<br>
-
-
-&nbsp;&nbsp;MESSAGE 2
-<br>
-
-
-&nbsp;&nbsp;DONE
-<br>
-
-
-
-<br>
-
-
-/PRO 1
-<br>
-
-
-_  _  AT 0
-<br>
-
-
-&nbsp;&nbsp;&nbsp;&nbsp;ANYKEY
-<br>
-
-
-&nbsp;&nbsp;&nbsp;&nbsp;GOTO 1
-<br>
-
-
-&nbsp;&nbsp;&nbsp;&nbsp;DESC
-<br>
-
-
+<pre>
+<b>/PRO</b> 0
+EXAMINA CASA
+&nbsp;&nbsp;&nbsp;&nbsp;AT 1
+&nbsp;&nbsp;&nbsp;&nbsp;MESSAGE 1
 &nbsp;&nbsp;&nbsp;&nbsp;DONE
-</code>
+COGE LLAVE
+&nbsp;&nbsp;&nbsp;&nbsp;PRESENT 1
+&nbsp;&nbsp;&nbsp;&nbsp;MESSAGE 2
+&nbsp;&nbsp;&nbsp;&nbsp;DONE
+
+<b>/PRO</b> 1
+_  _ 
+&nbsp;&nbsp;&nbsp;&nbsp;AT 0
+&nbsp;&nbsp;&nbsp;&nbsp;ANYKEY
+&nbsp;&nbsp;&nbsp;&nbsp;GOTO 1
+&nbsp;&nbsp;&nbsp;&nbsp;DESC
+&nbsp;&nbsp;&nbsp;&nbsp;DONE
+</pre>
 </p>
 
 
@@ -393,70 +217,27 @@ en el punto del programa en el que se produjo. As&iacute;:
     
     
     <p>
-    <code>
-#include objetos.txp<br>
+    <pre>
+#include objetos.txp
 
-
-
-EXAMI ANCHOA    PRESENT objAnchoa<br>
-
-
-
-    &nbsp;&nbsp;MESSAGE msgAnchoa_desc<br>
-
-
-
-    &nbsp;&nbsp;DONE<br>
-
-
-
-    </code>
-    <br>
-
-
-
+EXAMI ANCHOA
+&nbsp;&nbsp;&nbsp;&nbsp;PRESENT objAnchoa
+&nbsp;&nbsp;&nbsp;&nbsp;MESSAGE msgAnchoa_desc
+&nbsp;&nbsp;&nbsp;&nbsp;DONE
+    </pre>
+<p>
 Pasa a ser:
-    <br>
-
-
-
-    <code>
-;#include objetos.txp<br>
-
-
-
-...<br>
-
-
-
-(contenido de objetos.txp)<br>
-
-
-
-...<br>
-
-
-
-EXAMI ANCHOA    PRESENT 5 ; sust(objAnchoa)<br>
-
-
-
-MESSAGE 32 ; sust(msgAnchoa_desc)<br>
-
-
-
-DONE
-    </code>
-    </p>
-
-
-    
-    
-    <p>
-
-        </p>
-
-
+</p>
+    <pre>
+;#include objetos.txp
+...
+(contenido de objetos.txp)
+...
+EXAMI ANCHOA
+&nbsp;&nbsp;&nbsp;&nbsp;PRESENT 5 ; sust(objAnchoa)
+&nbsp;&nbsp;&nbsp;&nbsp;MESSAGE 32 ; sust(msgAnchoa_desc)
+&nbsp;&nbsp;&nbsp;&nbsp;DONE
+    </pre>
   </li>
 
 
@@ -485,27 +266,18 @@ guardar siempre el fichero .txp, pues requerir&iacute;a bastante esfuerzo
 
 
 
-  <li>PawseZ:<br>
-
-
-
-        <a href="http://www.geocities.com/TimesSquare/Fortress/9939/index.html">http://www.geocities.com/TimesSquare/Fortress/9939/index.html</a>
+  <li>PawseZ
   </li>
 
 
-  <li>Paguagl&uacute;s:<br>
-
-
-
-        <a href="http://pagina.de/yokiyoki">http://pagina.de/yokiyoki</a>
+  <li>Paguagl&uacute;s:
   </li>
-
 
   <li>Supergl&uacute;s:<br>
 
 
 
-        <a href="http://caad.mine.nu/superglus/">http://http://caad.mine.nu/superglus/</a>         
+        <a href="http://caad.es/superglus/">http://caad.es/superglus/</a>         
   </li>
 
 
@@ -513,7 +285,7 @@ guardar siempre el fichero .txp, pues requerir&iacute;a bastante esfuerzo
 
 
 
-        <a href="http://www.yeandle.plus.com/advent/">http://www.yeandle.plus.com/advent/</a>
+        <a href="http://www.nostalgia8.org/download/adv-creators/paw/advent.htm">http://www.nostalgia8.org/download/adv-creators/paw/advent.htm</a>
   </li>
 
 
@@ -537,7 +309,7 @@ sirve de entrada para al menos tres compiladores importantes:
 
 
         <li>Paguagl&uacute;s/Supergl&uacute;s. Generan directamente c&oacute;digo .ulx, es decir, c&oacute;digo para la
-m&aacute;quina Glulx. (Esta opci&oacute;n es muy recomendable). Son los compiladores para los
+m&aacute;quina Glulx. (Esta opci&oacute;n ya no es muy recomendable). Son los compiladores para los
 cu&aacute;les txtPAWS ha sido realizado.
         </li>
 
@@ -554,6 +326,8 @@ se puede ejecutar con pawint (esta opci&oacute;n no es muy recomendable). <i>paw
 pawint</i> est&aacute;n limitados a aventuras en modo texto, de 32k, sin gr&aacute;ficos ni
 sonidos, y con una apariencia, en general, bastante pobre.
   </li>
+
+<li>Superglús es el sistema que ha recogido el testigo, y para el cual se ha probado txtPAWS.</li>
 
 
 </ol>
@@ -582,13 +356,10 @@ La ejecuci&oacute;n, independientemente del sistema, se hace de la siguiente for
 
 
 <p>
-<code>
+<pre>
 $ txtpaws [-MAXNUMLOCS=n] [-INFORM] [-DEBUG] [-CLEAN] [-QUIET] [-MOTR] &lt;nombre_fichero&gt;
-<br>
-
-
 $ txtpaws [-I&lt;rutas_de_b&uacute;squeda_separadas_por_comas&gt;] [-o&lt;nombre_del_SCE_final&gt;] &lt;nombre_fichero&gt;
-</code>
+</pre>
 </p>
 
 
@@ -598,13 +369,10 @@ Por ejemplo, suponiendo una aventura en un archivo "legado.txp":
 
 
 <p>
-<code>
+<pre>
 $ txtpaws legado.txp
-<br>
-
-
 $ txtpaws -MAXNUMLOCALIDADES=1024 legado.txp
-</code>
+</pre>
 </p>
 
 
@@ -614,9 +382,9 @@ Otro ejemplo, suponiendo una aventura en Inform en un archivo "abismo.txp":
 
 
 <p>
-<code>
+<pre>
 $ txtpaws -INFORM abismo.txp
-</code>
+</pre>
 
 </p>
 
@@ -843,31 +611,14 @@ la secci&oacute;n de comienzo. As&iacute;:
 
 
 <p>
-<code>
-<br>
-
-
-/LTX
-<br>
-
-
-/0 = locInicial
-<br>
-
-
+<pre>
+<b>/LTX</b>
+<b>/0</b> = locInicial
 ** Aventura **
-<br>
-
-
-/1 = locCasa
-<br>
-
-
+<b>/1</b> = locCasa
 Una casa de ladrillos rojos se sit&uacute;a en frente de ti. Adem&aacute;s, puedes ver un
 buz&oacute;n.
-<code>
-</code></code></p>
-
+</pre>
 
 <p>
 Esto definir&iacute;a <code>locInicial</code> y <code>locCasa</code> como localidades
@@ -892,36 +643,15 @@ Se aconseja dejar l&iacute;neas de separaci&oacute;n con ';' (el comentario). As
 
 
 <p>
-<code>
-/LTX<br>
-
-
-
-/1<br>
-
-
-
-...<br>
-
-
-
-/21<br>
-
-
-
-esta localidad es una cueva fr&iacute;a<br>
-
-
-
+<pre>
+<b>/LTX</b>
+<b>/1</b>
+...
+<b>/21</b>
+esta localidad es una cueva fr&iacute;a
 #define loc locCuevaFria 21<br>
-
-
-
-;<br>
-
-
-
-</code>
+;
+</pre>
 </p>
 
 
@@ -934,7 +664,6 @@ el n&uacute;mero se corresponde con la localidad actual, para evitar errores.
 <p>
 El tutorial del ticket de PAWS se acompa&ntilde;a como ejemplo, con el nombre
 <code>mt.txp</code>.
-Varios otros proyectos est&aacute;n a tu disposici&oacute;n en la carpeta <code>/paguagls/prys</code>.
 </p>
 
 
@@ -967,109 +696,39 @@ Se define en la secci&oacute;n de objetos (OBJ), o en la secci&oacute;n de texto
 un identificador.
     
     
-    <p><code>
-    <br>
-
-
-/OBJ
-    <br>
-
-
-/0    1 1      _       _      candelabro _
-    <br>
-
-
+    <p><pre>
+<b>/OBJ</b>
+<b>/0</b>    1 1      _       _      candelabro _
 #define obj objCandelabro = 0
-    </code></p>
-
-
-    
-    
+</pre></p>
     <p>
 &Oacute;, tambi&eacute;n:
     </p>
+    <p><pre>
+<b>/OBJ</b>
+<b>/0</b> = objCandelabro   1 1      _       _      candelabro _
+    </pre></p>
 
-
-    
-    
-    <p><code>
-    <br>
-
-
-/OBJ
-    <br>
-
-
-/0 = objCandelabro   1 1      _       _      candelabro _
-    </code></p>
-
-
-    
-    
     <p>
 &Oacute;, incluso:
     </p>
 
-
-    
-    
-    <p><code>
-    <br>
-
-
-/OTX
-    <br>
-
-
-/0 = objCandelabro
-    <br>
-
-
+    <p><pre>
+<b>/OTX</b>
+<b>/0</b> = objCandelabro
 un candelabro.
-    </code></p>
-
-
-    
+    </pre></p>
     
     <p>
 M&aacute;s tarde, puede reemplazarse con:
     </p>
-
-
-    
-    
-    <p><code>
-    <br>
-
-
-ENCIENDE CANDELABRO PRESENT objCandelabro
-    <br>
-
-
-&nbsp;&nbsp;MESSAGE msgCandelabro_encendido_desc
-    <br>
-
-
-&nbsp;&nbsp;DONE
-    </code></p>
-
-
-    
-    
-    <p>
-
-
-    </p>
-
-
-    
-    
-    <p></p>
-
-
+    <p><pre>
+ENCIENDE CANDELABRO
+&nbsp;&nbsp;&nbsp;&nbsp;PRESENT objCandelabro
+&nbsp;&nbsp;&nbsp;&nbsp;MESSAGE msgCandelabro_encendido_desc
+&nbsp;&nbsp;&nbsp;&nbsp;DONE
+    </pre></p>
   </li>
-
-
   <li> flg = bandera<br>
 
 
@@ -1080,16 +739,79 @@ Permite referirse a un bandera (un n&uacute;mero de 0 a 255) mediante
 un identificador.
     
     
-    <p><code>
-    <br>
-
-
-/PRO 0
-    <br>
-
-
+    <p><pre>
+<b>/PRO</b> 0
 #define flg flgPuerta_abierta = 80
-    </code></p>
+    </pre></p>
+
+    <p>
+M&aacute;s tarde, puede reemplazarse con:
+    </p>
+
+    <p><pre>
+ABRE PUERTA
+&nbsp;&nbsp;&nbsp;&nbsp;AT locBiblio
+&nbsp;&nbsp;&nbsp;&nbsp;PRESENT objLlave
+&nbsp;&nbsp;&nbsp;&nbsp;EQ flgPuerta_abierta 1
+&nbsp;&nbsp;&nbsp;&nbsp;MESSAGE msgPuerta_abierta_desc
+&nbsp;&nbsp;&nbsp;&nbsp;DONE
+    </pre></p>
+  </li>
+
+
+  <li> loc = localidad<br>
+Se define en la secci&oacute;n de localidades. 
+Permite referirse a un localidad (un n&uacute;mero de 0 a 255) mediante
+un identificador.
+    
+    
+    <p><pre>
+<b>/LTX</b>
+<b>/1</b>
+#define loc locBiblio = 1
+La biblioteca de esta gran casa.
+    </pre></p>
+
+    <p>
+O, tambi&eacute;n:
+    </p>
+
+
+    
+    
+    <p><pre>
+    <br>
+<b>/LTX</b>
+<b>/1</b> = locBiblio
+La biblioteca de esta gran casa.
+    </pre></p>
+    <p>
+M&aacute;s tarde, puede reemplazarse con:
+    </p>
+    <p><pre>
+ABRE PUERTA
+&nbsp;&nbsp;&nbsp;&nbsp;AT biblio
+&nbsp;&nbsp;&nbsp;&nbsp;PRESENT llave
+&nbsp;&nbsp;&nbsp;&nbsp;EQ flgPuerta_abierta 1
+&nbsp;&nbsp;&nbsp;&nbsp;MESSAGE msgPuerta_abierta_desc
+&nbsp;&nbsp;&nbsp;&nbsp;DONE
+    </pre></p>
+  </li>
+
+
+  <li> msg = mensaje<br>
+
+Se define en la secci&oacute;n de mensajes. 
+Permite referirse a un mensaje (un n&uacute;mero de 0 a 2^31) mediante
+un identificador.
+    
+    
+    <p><pre>
+<b>/MTX</b>
+<b>/1</b>
+#define msg msgPuerta_abierta_desc 1
+Has abierto la puerta
+    </pre></p>
 
 
     
@@ -1101,73 +823,98 @@ M&aacute;s tarde, puede reemplazarse con:
 
     
     
-    <p><code>
+    <p><pre>
+ABRE PUERTA
+&nbsp;&nbsp;&nbsp;&nbsp;AT biblio
+&nbsp;&nbsp;&nbsp;&nbsp;PRESENT llave
+&nbsp;&nbsp;&nbsp;&nbsp;EQ flgPuerta_abierta 1
+&nbsp;&nbsp;&nbsp;&nbsp;MESSAGE msgPuerta_abierta_desc
+&nbsp;&nbsp;&nbsp;&nbsp;DONE
+    </pre></p>
+  </li>
+  <li> snd = sonido (se reproduce mediante el condacto <i>BEEP</i>)<br>
+
+Se define en la secci&oacute;n denominada DEF (ya que no est&aacute; asociado ni
+a una localidad ni a ninguna otra entidad).
     <br>
 
 
-ABRE PUERTA AT locBiblio
-    <br>
-
-
-&nbsp;&nbsp;PRESENT objLlave
-    <br>
-
-
-&nbsp;&nbsp;EQ flgPuerta_abierta 1
-    <br>
-
-
-&nbsp;&nbsp;MESSAGE msgPuerta_abierta_desc
-    <br>
-
-
-&nbsp;&nbsp;DONE
-    </code></p>
+La zona DEF es la zona situada entre el comienzo del fichero y
+la l&iacute;nea <code>/CTL</code>. Es decir, el comienzo del fichero.
+Permite referirse a un sonido (un n&uacute;mero de 0 a 2^31) mediante
+un identificador.
+    <p><pre>
+#define snd puerta_abriendose.mod = 0
+<b>/CTL</b>
+    </pre></p>
+    <p>
+M&aacute;s tarde, puede reemplazarse con:
+    </p>
+    <p><pre>
+ABRE PUERTA
+&nbsp;&nbsp;&nbsp;&nbsp;AT locBiblio
+&nbsp;&nbsp;&nbsp;&nbsp;PRESENT objLlave
+&nbsp;&nbsp;&nbsp;&nbsp;EQ flgPuerta_abierta 1
+&nbsp;&nbsp;&nbsp;&nbsp;MESSAGE msgPuerta_abierta_desc
+&nbsp;&nbsp;&nbsp;&nbsp;BEEP puerta_abriendose.mod 0
+&nbsp;&nbsp;&nbsp;&nbsp;DONE
+    </pre></p>
+  </li>
+  <li> msc = m&uacute;sica ambiental (se reproduce autom&aacute;ticamente al entrar en la localidad)<br>
+Se define en la secci&oacute;n de localidades. 
+Permite referirse a un fichero de m&uacute;sica asociado a una localidad (un n&uacute;mero de 0 a 255) mediante
+un identificador.
+    
+    <p><pre>
+<b>/LTX</b>
+<b>/1</b> = locBiblio
+#define msc biblio.mod = 1
+La biblioteca de esta gran casa.
+    </pre></p>
 
 
     
     
     <p>
+&Oacute;, tambi&eacute;n:
+    </p>
+    <p><pre>
+<b>/LTX</b>
+<b>/1</b> = locBiblio(biblio.mod)
+La biblioteca de esta gran casa.
+    </pre></p>
+    <p>
+&Oacute;, incluso:
+    </p>
+    <p><pre>
+<b>/LTX</b>
+<b>/1</b> = locBiblio(biblio.mod, biblio.jpg)
+La biblioteca de esta gran casa.
+    </pre></p>
+
+    <p>
+
+La m&uacute;sica ser&aacute; reproducida al entrar en la habitaci&oacute;n <i>locBiblio</i>. N&oacute;tese
+que el identificador <b>debe</b> coincidir con el nombre del fichero.
 
 
     </p>
-
-
-    
-    
-    <p></p>
-
-
   </li>
 
 
-  <li> loc = localidad<br>
-
-
-
+  <li> pic = gr&aacute;fico (se pinta autom&aacute;ticamente al entrar en la localidad)
 Se define en la secci&oacute;n de localidades. 
-Permite referirse a un localidad (un n&uacute;mero de 0 a 255) mediante
+Permite referirse a un gr&aacute;fico para una localidad (un n&uacute;mero de 0 a 255) mediante
 un identificador.
     
     
-    <p><code>
-    <br>
-
-
-/LTX
-    <br>
-
-
-/1
-    <br>
-
-
-#define loc locBiblio = 1
-    <br>
-
-
+    <p><pre>
+<b>/LTX</b>
+<b>/1</b> = locBiblio
+#define msc biblio.mod = 1
+#define pic biblio.jpg = 1
 La biblioteca de esta gran casa.
-    </code></p>
+    </pre></p>
 
 
     
@@ -1179,409 +926,20 @@ O, tambi&eacute;n:
 
     
     
-    <p><code>
-    <br>
-
-
-/LTX
-    <br>
-
-
-/1 = locBiblio
-    <br>
-
-
+    <p><pre>
+<b>/LTX</b>
+<b>/1</b> = locBiblio(biblio.jpg)
 La biblioteca de esta gran casa.
-    </code></p>
-
-
-    
-    
+    </pre></p>
     <p>
-M&aacute;s tarde, puede reemplazarse con:
+O, incluso:
     </p>
-
-
-    
-    
-    <p><code>
-    <br>
-
-
-ABRE PUERTA AT biblio
-    <br>
-
-
-&nbsp;&nbsp;PRESENT llave
-    <br>
-
-
-&nbsp;&nbsp;EQ flgPuerta_abierta 1
-    <br>
-
-
-&nbsp;&nbsp;MESSAGE msgPuerta_abierta_desc
-    <br>
-
-
-&nbsp;&nbsp;DONE
-    </code></p>
-
-
-    
-    
-    <p>
-
-
-    </p>
-
-
-    
-    
-    <p></p>
-
-
-  </li>
-
-
-  <li> msg = mensaje<br>
-
-
-
-Se define en la secci&oacute;n de mensajes. 
-Permite referirse a un mensaje (un n&uacute;mero de 0 a 2^31) mediante
-un identificador.
-    
-    
-    <p><code>
-    <br>
-
-
-/MTX
-    <br>
-
-
-/1 
-    <br>
-
-
-#define msg msgPuerta_abierta_desc 1
-    <br>
-
-
-Has abierto la puerta
-    </code></p>
-
-
-    
-    
-    <p>
-M&aacute;s tarde, puede reemplazarse con:
-    </p>
-
-
-    
-    
-    <p><code>
-    <br>
-
-
-ABRE PUERTA AT biblio
-    <br>
-
-
-&nbsp;&nbsp;PRESENT llave
-    <br>
-
-
-&nbsp;&nbsp;EQ flgPuerta_abierta 1
-    <br>
-
-
-&nbsp;&nbsp;MESSAGE msgPuerta_abierta_desc
-    <br>
-
-
-&nbsp;&nbsp;DONE
-    </code></p>
-
-
-    
-    
-    <p>
-
-
-    </p>
-
-
-    
-    
-    <p></p>
-
-
-  </li>
-
-
-  <li> snd = sonido (se reproduce mediante el condacto <i>BEEP</i>)<br>
-
-
-
-Se define en la secci&oacute;n denominada DEF (ya que no est&aacute; asociado ni
-a una localidad ni a ninguna otra entidad).
-    <br>
-
-
-La zona DEF es la zona situada entre el comienzo del fichero y
-la l&iacute;nea <code>/CTL</code>. Es decir, el comienzo del fichero.
-Permite referirse a un sonido (un n&uacute;mero de 0 a 2^31) mediante
-un identificador.
-    
-    
-    <p><code>
-    <br>
-
-
-#define snd puerta_abriendose.mod = 0
-    <br>
-
-
-/CTL
-    </code></p>
-
-
-    
-    
-    <p>
-M&aacute;s tarde, puede reemplazarse con:
-    </p>
-
-
-    
-    
-    <p><code>
-    <br>
-
-
-ABRE PUERTA AT locBiblio
-    <br>
-
-
-&nbsp;&nbsp;PRESENT objLlave
-    <br>
-
-
-&nbsp;&nbsp;EQ flgPuerta_abierta 1
-    <br>
-
-
-&nbsp;&nbsp;MESSAGE msgPuerta_abierta_desc
-    <br>
-
-
-&nbsp;&nbsp;BEEP puerta_abriendose.mod 0
-    <br>
-
-
-&nbsp;&nbsp;DONE
-    </code></p>
-
-
-    
-    
-    <p>
-
-
-    </p>
-
-
-    
-    
-    <p></p>
-
-
-  </li>
-
-
-  <li> msc = m&uacute;sica ambiental (se reproduce autom&aacute;ticamente al entrar en la localidad)<br>
-
-
-
-Se define en la secci&oacute;n de localidades. 
-Permite referirse a un fichero de m&uacute;sica asociado a una localidad (un n&uacute;mero de 0 a 255) mediante
-un identificador.
-    
-    
-    <p><code>
-    <br>
-
-
-/LTX
-    <br>
-
-
-/1 = locBiblio
-    <br>
-
-
-#define msc biblio.mod = 1
-    <br>
-
-
+    <p><pre>
+<b>/LTX</b>
+<b>/1</b> = locBiblio(biblio.jpg, biblio.mod)
 La biblioteca de esta gran casa.
-    </code></p>
+    </pre></p>
 
-
-    
-    
-    <p>
-&Oacute;, tambi&eacute;n:
-    </p>
-
-
-    
-    
-    <p><code>
-    <br>
-
-
-/LTX
-    <br>
-
-
-/1 = locBiblio(biblio.mod)
-    <br>
-
-
-La biblioteca de esta gran casa.
-    </code></p>
-
-
-    
-    
-    <p>
-&Oacute;, incluso:
-    </p>
-
-
-    
-    
-    <p><code>
-    <br>
-
-
-/LTX
-    <br>
-
-
-/1 = locBiblio(biblio.mod, biblio.jpg)
-    <br>
-
-
-La biblioteca de esta gran casa.
-    </code></p>
-
-
-    
-    
-    <p>
-
-La m&uacute;sica ser&aacute; reproducida al entrar en la habitaci&oacute;n <i>locBiblio</i>. N&oacute;tese
-que el identificador <b>debe</b> coincidir con el nombre del fichero.
-
-
-    </p>
-
-
-    
-    
-    <p></p>
-
-
-  </li>
-
-
-  <li> pic = gr&aacute;fico (se pinta autom&aacute;ticamente al entrar en la localidad)
-Se define en la secci&oacute;n de localidades. 
-Permite referirse a un gr&aacute;fico para una localidad (un n&uacute;mero de 0 a 255) mediante
-un identificador.
-    
-    
-    <p><code>
-    <br>
-
-
-/LTX
-    <br>
-
-
-/1 = locBiblio
-    <br>
-
-
-#define msc biblio.mod = 1
-    <br>
-
-
-#define pic biblio.jpg = 1
-    <br>
-
-
-La biblioteca de esta gran casa.
-    </code></p>
-
-
-    
-    
-    <p>
-&Oacute;, tambi&eacute;n:
-    </p>
-
-
-    
-    
-    <p><code>
-    <br>
-
-
-/LTX
-    <br>
-
-
-/1 = locBiblio(biblio.jpg)
-    <br>
-
-
-La biblioteca de esta gran casa.
-    </code></p>
-
-
-    
-    
-    <p>
-&Oacute;, incluso:
-    </p>
-
-
-    
-    
-    <p><code>
-    <br>
-
-
-/LTX
-    <br>
-
-
-/1 = locBiblio(biblio.jpg, biblio.mod)
-    <br>
-
-
-La biblioteca de esta gran casa.
-    </code></p>
-
-
-    
-    
     <p>
 
 El gr&aacute;fico ser&aacute; pintado al entrar en la habitaci&oacute;n <i>locBiblio</i>. N&oacute;tese que
@@ -1589,13 +947,6 @@ el identificador <b>debe</b> coincidir con el nombre del fichero.
 
 
     </p>
-
-
-    
-    
-    <p></p>
-
-
   </li>
 
 
@@ -1614,16 +965,10 @@ Permite referirse a un gr&aacute;fico (un n&uacute;mero de 0 a 2^31) mediante
 un identificador.
     
     
-    <p><code>
-    <br>
-
-
+    <p><pre>
 #define grf puerta_abierta.jpg = 1
-    <br>
-
-
-/CTL
-    </code></p>
+<b>/CTL</b>
+    </pre></p>
 
 
     
@@ -1635,44 +980,18 @@ M&aacute;s tarde, puede reemplazarse con:
 
     
     
-    <p><code>
-    <br>
-
-
-ABRE PUERTA AT locBiblio
-    <br>
-
-
-&nbsp;&nbsp;PRESENT objLlave
-    <br>
-
-
-&nbsp;&nbsp;EQ flgPuerta_abierta_sw 1
-    <br>
-
-
-&nbsp;&nbsp;MESSAGE msgPuerta_abierta_desc
-    <br>
-
-
-&nbsp;&nbsp;PICTURE puerta_abierta.jpg
-    <br>
-
-
-&nbsp;&nbsp;BEEP puerta_abriendose_snd 0
-    <br>
-
-
-&nbsp;&nbsp;ANYKEY
-    <br>
-
-
-&nbsp;&nbsp;DESC
-    <br>
-
-
-&nbsp;&nbsp;DONE
-    </code></p>
+    <p><pre>
+ABRE PUERTA
+&nbsp;&nbsp;&nbsp;&nbsp;AT locBiblio
+&nbsp;&nbsp;&nbsp;&nbsp;PRESENT objLlave
+&nbsp;&nbsp;&nbsp;&nbsp;EQ flgPuerta_abierta_sw 1
+&nbsp;&nbsp;&nbsp;&nbsp;MESSAGE msgPuerta_abierta_desc
+&nbsp;&nbsp;&nbsp;&nbsp;PICTURE puerta_abierta.jpg
+&nbsp;&nbsp;&nbsp;&nbsp;BEEP puerta_abriendose_snd 0
+&nbsp;&nbsp;&nbsp;&nbsp;ANYKEY
+&nbsp;&nbsp;&nbsp;&nbsp;DESC
+&nbsp;&nbsp;&nbsp;&nbsp;DONE
+    </pre></p>
 
 
     
@@ -1684,12 +1003,6 @@ el jugador est&aacute; a oscuras (de existir).</i>
 
 
     </p>
-
-
-    
-    
-    <p></p>
-
 
   </li>
 
@@ -1704,24 +1017,12 @@ secci&oacute;n /PRO.
 Es posible no dar ning&uacute;n valor a la constante, en cuyo caso pasa a valer cero.
     
     
-    <p><code>
-    <br>
-
-
+    <p><pre>
 #define const ALTA_RES
-    <br>
-
-
-/CTL
-    <br>
-
-
-/PRO 0
-    <br>
-
-
+<b>/CTL</b>
+<b>/PRO</b> 0
 #define const NUM_MAX_OBJETOS = 5
-    </code></p>
+    </pre></p>
 
 
     
@@ -1733,37 +1034,12 @@ M&aacute;s tarde, puede reemplazarse con:
 
     
     
-    <p><code>
-    <br>
-
-
-COGE _  LT num_objetos_en_jugador NUM_MAX_OBJETOS
-    <br>
-
-
-	&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; AUTOG
-    <br>
-
-
-	&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; DONE
-    </code></p>
-
-
-    
-    
-    <p>
-
-
-
-
-    </p>
-
-
-    
-    
-    <p></p>
-
-
+    <p><pre>
+COGE _
+&nbsp;&nbsp;&nbsp;&nbsp;LT num_objetos_en_jugador NUM_MAX_OBJETOS
+&nbsp;&nbsp;&nbsp;&nbsp;AUTOG
+&nbsp;&nbsp;&nbsp;&nbsp;DONE
+    </pre></p>
   </li>
 
 
@@ -1776,21 +1052,12 @@ a una localidad ni a ninguna otra entidad), o bien en cualquier
 secci&oacute;n /PRO.
     
     
-    <p><code>
-/PRO 0
-    <br>
-
-
+    <p><pre>
+<b>/PRO</b> 0
 #define macro IF_jugadorEnLlevando "AT %1"
-    <br>
+&nbsp;&nbsp;&nbsp;&nbsp;+ "CARRIED %2"
+    </pre></p>
 
-
-&nbsp;&nbsp;+ "CARRIED %2"
-    </code></p>
-
-
-    
-    
     <p>
 M&aacute;s tarde, puede reemplazarse con:
     </p>
@@ -1798,138 +1065,40 @@ M&aacute;s tarde, puede reemplazarse con:
 
     
     
-    <p><code>
-    <br>
-
-
-COGE CERILLAS  IF_jugadorEnLlevando&nbsp;(locBiblio, objCerillas)
-    <br>
-
-
-
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&amp;n
-bsp;&nbsp;&nbsp;&nbsp;&nbsp; MESSAGE msgCoges_las_cerillas_desc
-    <br>
-
-
-	&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; AUTOG
-    <br>
-
-
-	&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; DONE
-    </code></p>
-
-
-    
-    
-    <p>
-    </p>
-
-
-    
-    
+    <p><pre>
+COGE CERILLAS
+&nbsp;&nbsp;&nbsp;&nbsp;IF_jugadorEnLlevando&nbsp;(locBiblio, objCerillas)
+&nbsp;&nbsp;&nbsp;&nbsp;MESSAGE msgCoges_las_cerillas_desc
+&nbsp;&nbsp;&nbsp;&nbsp;AUTOG
+&nbsp;&nbsp;&nbsp;&nbsp;DONE
+    </pre></p>
     <p>
 Es sustituido por:
     </p>
+    <p><pre>
+COGE CERILLAS
+&nbsp;&nbsp;&nbsp;&nbsp;AT locBiblio
+&nbsp;&nbsp;&nbsp;&nbsp;CARRIED objCerillas 
+&nbsp;&nbsp;&nbsp;&nbsp;MESSAGE msgCoges_las_cerillas_desc
+&nbsp;&nbsp;&nbsp;&nbsp;AUTOG
+&nbsp;&nbsp;&nbsp;&nbsp;DONE
+    </pre></p>
 
-
-    
-    
-    <p><code>
-    <br>
-
-
-COGE CERILLAS  AT locBiblio
-    <br>
-
-
- 
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; CARRIED objCerillas 
-    <br>
-
-
-
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; MESSAGE
-msgCoges_las_cerillas_desc
-    <br>
-
-
-
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; AUTOG
-    <br>
-
-
-
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
-DONE
-    </code></p>
-
-
-    
-    
-    <p>
-    </p>
-
-
-    
-    
     <p>
 Y, finalmente, por (suponiendo que los identificadores han sido definidos
 antes):
     </p>
 
 
-    
-    
-    <p>
-    </p>
+    <p><pre>
+COGE CERILLAS
+&nbsp;&nbsp;&nbsp;&nbsp;AT 1 ; sust(IF_jugadorEnLlevando) ; sust(locBiblio)
+&nbsp;&nbsp;&nbsp;&nbsp;CARRIED 2 ; sust(objCerillas)
+&nbsp;&nbsp;&nbsp;&nbsp;MESSAGE 34 ; sust(msgCoges_las_cerillas_desc)
+&nbsp;&nbsp;&nbsp;&nbsp;AUTOG
+&nbsp;&nbsp;&nbsp;&nbsp;DONE
+    </pre></p>
 
-
-    
-    
-    <p><code>
-    <br>
-
-
-COGE CERILLAS  AT 1 ; sust(IF_jugadorEnLlevando) ; sust(locBiblio)
-    <br>
-
-
- 
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; CARRIED 2 ; sust(objCerillas)
-    <br>
-
-
-
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; MESSAGE 34 ; sust(msgCoges_las_cerillas_desc)
-    <br>
-
-
-
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; AUTOG
-    <br>
-
-
-
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
-DONE
-    </code></p>
-
-
-    
-    
-    <p>
-    </p>
-
-
-    
-    
     <p>
 N&oacute;tese que cada l&iacute;nea (al margen de la primera) debe indicarse con un '+'.
 Cada vez que se a&ntilde;ade una l&iacute;nea con (+ "xxxxx"), el contenido de la
@@ -1987,29 +1156,14 @@ por un uso de m&aacute;s alto nivel:
 
 
 <p>
-<code>
-/OTX
-<br>
-
-
+<pre>
+<b>/OTX</b>
 ; ...
-<br>
-
-
-/7 = objLinterna
-<br>
-
-
+<b>/7</b> = objLinterna
 Una linterna roja.
-<br>
-
-
 ; ...
-<br>
-
-
-CARRIED  objLinterna ; llevas la linterna
-</code>
+&nbsp;&nbsp;&nbsp;&nbsp;CARRIED  objLinterna ; llevas la linterna
+</pre>
 </p>
 
 
@@ -2025,29 +1179,14 @@ Finalmente, txtPAWS efectuar&iacute;a el reemplazo, es decir, lo traducir&iacute
 
 
 <p>
-<code>
-/OTX
-<br>
-
-
+<pre>
+<b>/OTX</b>
 ; ...
-<br>
-
-
-/7
-<br>
-
-
+<b>/7</b>
 Una linterna roja.
-<br>
-
-
 ; ...
-<br>
-
-
-CARRIED  7 ; llevas la linterna ; sust(objLinterna)
-</code>
+&nbsp;&nbsp;&nbsp;&nbsp;CARRIED  7 ; llevas la linterna ; sust(objLinterna)
+</pre>
 </p>
 
 
