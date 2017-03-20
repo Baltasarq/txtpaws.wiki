@@ -66,7 +66,8 @@ Nótese que txtPAWS sustituirá cualquier aparición del identificador en cualqu
 
 En este ejemplo, los identificadores que se han colocado en lugar de los números, en las tablas de respuestas y las de procesos, serán sustituidos de manera transparente por los números a los que se corresponden, quedando así:
 
-```/PRO 0
+```
+/PRO 0
 EXAMINA CASA
     AT 1
     MESSAGE 1
@@ -100,10 +101,11 @@ El formato de entrada es SCE PAWS (fichero *.sce), modificado, un fichero *.txp
 La salida comprende:
 
 1. Un fichero .sce con comentarios según las sustituciones. Cada sustitución e inclusión de fichero que se realiza supone incluir un comentario en el punto del programa en el que se produjo. Así:
+
 ```
 #include objetos.txp
 
-EXAMI ANCHOA
+EXAMINA ANCHOA
     PRESENT objAnchoa
     MESSAGE msgAnchoa_desc
     DONE
@@ -117,7 +119,7 @@ Pasa a ser:
 (contenido de objetos.txp)
 ...
 
-EXAMI ANCHOA
+EXAMINA ANCHOA
     PRESENT 5 ; sust(objAnchoa)
     MESSAGE 32 ; sust(msgAnchoa_desc)
     DONE
@@ -163,9 +165,7 @@ $ txtpaws -MAXNUMLOCALIDADES=1024 legado.txp
 
 Otro ejemplo, suponiendo una aventura en Inform en un archivo "abismo.txp":
 
-```
-$ txtpaws -INFORM abismo.txp
-```
+`$ txtpaws -INFORM abismo.txp`
 
 `txtPAWS` sin parámetros indica la sintaxis a utilizar.
 
@@ -257,27 +257,31 @@ El tutorial del ticket de PAWS se acompaña como ejemplo, con el nombre `mt.txp`
 -   obj = objeto  
     Se define en la sección de objetos (OBJ), o en la sección de texto de objetos (OTX). Permite referirse a un objeto (un número de 0 a 255) mediante un identificador.
 
-    ```/OBJ
+    ```
+    /OBJ
     /0    1 1      _       _      candelabro _
     #define obj objCandelabro = 0
     ```
 
     o, también:
 
-    ```/OBJ
+    ```
+    /OBJ
     /0 = objCandelabro   1 1      _       _      candelabro _
     ```
 
     o, incluso:
 
-    ```/OTX
+    ```
+    /OTX
     /0 = objCandelabro
     un candelabro.
     ```
 
     Más tarde, puede reemplazarse con:
 
-    ```ENCIENDE CANDELABRO
+    ```
+    ENCIENDE CANDELABRO
         PRESENT objCandelabro
         MESSAGE msgCandelabro_encendido_desc
         DONE
@@ -286,13 +290,15 @@ El tutorial del ticket de PAWS se acompaña como ejemplo, con el nombre `mt.txp`
 -   flg = bandera  
     Se define en la sección de procesos (es el único tipo que se permite definir en la sección de procesos). Permite referirse a un bandera (un número de 0 a 255) mediante un identificador.
 
-    ```/PRO 0
+    ```
+    /PRO 0
     #define flg flgPuerta_abierta = 80
     ```
 
     Más tarde, puede reemplazarse con:
 
-    ```ABRE PUERTA
+    ```
+    ABRE PUERTA
         AT locBiblio
         PRESENT objLlave
         EQ flgPuerta_abierta 1
@@ -303,7 +309,8 @@ El tutorial del ticket de PAWS se acompaña como ejemplo, con el nombre `mt.txp`
 -   loc = localidad  
     Se define en la sección de localidades. Permite referirse a un localidad (un número de 0 a 255) mediante un identificador.
 
-    ```/LTX
+    ```
+    /LTX
     /1
     #define loc locBiblio = 1
     La biblioteca de esta gran casa.
@@ -311,14 +318,16 @@ El tutorial del ticket de PAWS se acompaña como ejemplo, con el nombre `mt.txp`
 
     O, también:
 
-    ```/LTX
+    ```
+    /LTX
     /1 = locBiblio
     La biblioteca de esta gran casa.
     ```
 
     Más tarde, puede reemplazarse con:
 
-    ```ABRE PUERTA
+    ```
+    ABRE PUERTA
         AT biblio
         PRESENT llave
         EQ flgPuerta_abierta 1
@@ -329,7 +338,8 @@ El tutorial del ticket de PAWS se acompaña como ejemplo, con el nombre `mt.txp`
 -   msg = mensaje  
     Se define en la sección de mensajes. Permite referirse a un mensaje (un número de 0 a 2^31) mediante un identificador.
 
-    ```/MTX
+    ```
+    /MTX
     /1
     #define msg msgPuerta_abierta_desc 1
     Has abierto la puerta
@@ -337,7 +347,8 @@ El tutorial del ticket de PAWS se acompaña como ejemplo, con el nombre `mt.txp`
 
     Más tarde, puede reemplazarse con:
 
-    ```ABRE PUERTA
+    ```
+    ABRE PUERTA
         AT biblio
         PRESENT llave
         EQ flgPuerta_abierta 1
@@ -349,13 +360,15 @@ El tutorial del ticket de PAWS se acompaña como ejemplo, con el nombre `mt.txp`
     Se define en la sección denominada DEF (ya que no está asociado ni a una localidad ni a ninguna otra entidad).  
     La zona DEF es la zona situada entre el comienzo del fichero y la línea `/CTL`. Es decir, el comienzo del fichero. Permite referirse a un sonido (un número de 0 a 2^31) mediante un identificador.
 
-    ```#define snd puerta_abriendose.mod = 0
+    ```
+    #define snd puerta_abriendose.mod = 0
     /CTL
     ```
 
     Más tarde, puede reemplazarse con:
 
-    ```ABRE PUERTA
+    ```
+    ABRE PUERTA
         AT locBiblio
         PRESENT objLlave
         EQ flgPuerta_abierta 1
@@ -367,7 +380,8 @@ El tutorial del ticket de PAWS se acompaña como ejemplo, con el nombre `mt.txp`
 -   msc = música ambiental (se reproduce automáticamente al entrar en la localidad)  
     Se define en la sección de localidades. Permite referirse a un fichero de música asociado a una localidad (un número de 0 a 255) mediante un identificador.
 
-    ```/LTX
+    ```
+    /LTX
     /1 = locBiblio
     #define msc biblio.mod = 1
     La biblioteca de esta gran casa.
@@ -375,14 +389,16 @@ El tutorial del ticket de PAWS se acompaña como ejemplo, con el nombre `mt.txp`
 
     o, también:
 
-    ```/LTX
+    ```
+    /LTX
     /1 = locBiblio(biblio.mod)
     La biblioteca de esta gran casa.
     ```
 
     o, incluso:
 
-    ```/LTX
+    ```
+    /LTX
     /1 = locBiblio(biblio.mod, biblio.jpg)
     La biblioteca de esta gran casa.
     ```
@@ -391,7 +407,8 @@ El tutorial del ticket de PAWS se acompaña como ejemplo, con el nombre `mt.txp`
 
 -   pic = gráfico (se pinta automáticamente al entrar en la localidad) Se define en la sección de localidades. Permite referirse a un gráfico para una localidad (un número de 0 a 255) mediante un identificador.
 
-    ```/LTX
+    ```
+    /LTX
     /1 = locBiblio
     #define msc biblio.mod = 1
     #define pic biblio.jpg = 1
@@ -400,14 +417,16 @@ El tutorial del ticket de PAWS se acompaña como ejemplo, con el nombre `mt.txp`
 
     O, también:
 
-    ```/LTX
+    ```
+    /LTX
     /1 = locBiblio(biblio.jpg)
     La biblioteca de esta gran casa.
     ```
 
     O, incluso:
 
-    ```/LTX
+    ```
+    /LTX
     /1 = locBiblio(biblio.jpg, biblio.mod)
     La biblioteca de esta gran casa.
     ```
@@ -418,13 +437,15 @@ El tutorial del ticket de PAWS se acompaña como ejemplo, con el nombre `mt.txp`
     Se define en la sección denominada DEF (ya que no está asociado ni a una localidad ni a ninguna otra entidad).  
     La zona DEF es la zona situada entre el comienzo del fichero y la línea `/CTL`. Es decir, el comienzo del fichero. Permite referirse a un gráfico (un número de 0 a 2^31) mediante un identificador.
 
-    ```#define grf puerta_abierta.jpg = 1
+    ```
+    #define grf puerta_abierta.jpg = 1
     /CTL
     ```
 
     Más tarde, puede reemplazarse con:
 
-    ```ABRE PUERTA
+    ```
+    ABRE PUERTA
         AT locBiblio
         PRESENT objLlave
         EQ flgPuerta_abierta_sw 1
@@ -441,7 +462,8 @@ El tutorial del ticket de PAWS se acompaña como ejemplo, con el nombre `mt.txp`
 -   const = constante (no guarda relación con objetos, localidades ...)  
     Se define en la sección denominada DEF (ya que no está asociado ni a una localidad ni a ninguna otra entidad), o bien en cualquier sección /PRO. Es posible no dar ningún valor a la constante, en cuyo caso pasa a valer cero.
 
-    ```#define const ALTA_RES
+    ```
+    #define const ALTA_RES
     /CTL
     /PRO 0
     #define const NUM_MAX_OBJETOS = 5
@@ -449,7 +471,8 @@ El tutorial del ticket de PAWS se acompaña como ejemplo, con el nombre `mt.txp`
 
     Más tarde, puede reemplazarse con:
 
-    ```COGE _
+    ```
+    COGE _
         LT num_objetos_en_jugador NUM_MAX_OBJETOS
         AUTOG
         DONE
@@ -458,14 +481,16 @@ El tutorial del ticket de PAWS se acompaña como ejemplo, con el nombre `mt.txp`
 -   macro = macrosustitución (no guarda relación con objetos, localidades ...)  
     Se define en la sección denominada DEF (ya que no está asociado ni a una localidad ni a ninguna otra entidad), o bien en cualquier sección /PRO.
 
-    ```/PRO 0
+    ```
+    /PRO 0
     #define macro IF_jugadorEnLlevando "AT %1"
         + "CARRIED %2"
     ```
 
     Más tarde, puede reemplazarse con:
 
-    ```COGE CERILLAS
+    ```
+    COGE CERILLAS
         IF_jugadorEnLlevando (locBiblio, objCerillas)
         MESSAGE msgCoges_las_cerillas_desc
         AUTOG
@@ -474,7 +499,8 @@ El tutorial del ticket de PAWS se acompaña como ejemplo, con el nombre `mt.txp`
 
     Es sustituido por:
 
-    ```COGE CERILLAS
+    ```
+    COGE CERILLAS
         AT locBiblio
         CARRIED objCerillas 
         MESSAGE msgCoges_las_cerillas_desc
@@ -484,7 +510,8 @@ El tutorial del ticket de PAWS se acompaña como ejemplo, con el nombre `mt.txp`
 
     Y, finalmente, por (suponiendo que los identificadores han sido definidos antes):
 
-    ```COGE CERILLAS
+    ```
+    COGE CERILLAS
         AT 1 ; sust(IF_jugadorEnLlevando) ; sust(locBiblio)
         CARRIED 2 ; sust(objCerillas)
         MESSAGE 34 ; sust(msgCoges_las_cerillas_desc)
@@ -504,7 +531,8 @@ No se utiliza ninguna sintaxis especial. Como compatibilidad hacia atrás, se pu
 
 por un uso de más alto nivel:
 
-```/OTX
+```
+/OTX
 ; ...
 /7 = objLinterna
 Una linterna roja.
@@ -516,7 +544,8 @@ Una linterna roja.
 
 Finalmente, txtPAWS efectuaría el reemplazo, es decir, lo traduciría como:
 
-```/OTX
+```
+/OTX
 ; ...
 /7
 Una linterna roja.
@@ -530,7 +559,8 @@ Una linterna roja.
 
 Además, el vocabulario del juego es parseado e incorporado al espacio de nombres del juego. Así, si en el vocabulario del juego (sección /VOC) hay una entrada del tipo:
 
-```/VOC
+```
+/VOC
 ; ... más cosas
     cuchillo noun 2
 ; ... más cosas
@@ -542,7 +572,8 @@ Además, el vocabulario del juego es parseado e incorporado al espacio de nombre
 
 Es posible, al igual que en muchos otros preprocesadores, indicar código que puede ser compilado y código que no va a serlo en ningún caso. Un ejemplo práctico podría ser que quisiéramos tener dos versiones de una misma aventura: una con gráficos de alta resolución y otra con gráficos de baja resolución. Por ejemplo, en la sección DEF:
 
-```#define const ALTA_RES
+```
+#define const ALTA_RES
 #ifdef ALTA_RES
     #define grf intro_ar.jpg = 1
 #else
@@ -558,9 +589,9 @@ Nótese que #ifdef, tiene su correspondencia complementaria en #ifndef, que hace
 
 El conjunto de instrucciones de preprocesador soportadas son las siguientes:
 
-`#ifdef/#ifndef  
+```#ifdef/#ifndef  
 #else  
-#endif`
+#endif```
 
 ## Historial de cambios y agradecimientos
 
