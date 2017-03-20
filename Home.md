@@ -1,1995 +1,756 @@
-<h2>Prefacio</h2>
+## Prefacio
 
-Este documento explica c&oacute;mo manejar el software <b>txtPAWS</b>. txtPAWS suele
-utilizarse, sobre todo, en Paguagl&uacute;s y en Supergl&uacute;s ... si est&aacute;s utilizando el
-editor de Supergl&uacute;s, entonces, &iexcl;no busques m&aacute;s!, ya est&aacute; utilizando txtPAWS,
-porque Supergl&uacute;s se encarga de llamarlo de manera transparente para compilar tu
-aventura.
-<br>
+Este documento explica cómo manejar el software **txtPAWS**. txtPAWS suele utilizarse, sobre todo, en Paguaglús y en Superglús ... si estás utilizando el editor de Superglús, entonces, ¡no busques más!, ya está utilizando txtPAWS, porque Superglús se encarga de llamarlo de manera transparente para compilar tu aventura.  
+_Baltasar. [baltasarq@gmail.com](mailto:baltasarq@gmail.com)_
 
+**NOTA**: Este documento trata sólo sobre txtPAWS: no esperes aprender a hacer aventuras en PAWS con él.
 
-<i>Baltasar. <a href="mailto:baltasarq@gmail.com">baltasarq@gmail.com</a></i>
-<p>
-<strong>NOTA</strong>: Este documento trata s&oacute;lo sobre txtPAWS: no esperes
-aprender a hacer aventuras en PAWS con &eacute;l.
-</p>
+## Para empezar rápidamente ...
 
+txtPAWS permite definir identificadores (otro nombre es _etiquetas_, usa el que prefieras) para evitar tener que recordar qué número era qué localidad, objeto ... etc. Se puede utilizar ese identificador en lugar del número, en cualquier lugar donde antes se utilizaba ese número.
 
-<h2>Para empezar r&aacute;pidamente ...</h2>
-<p>
-txtPAWS permite definir identificadores (otro nombre es <i>etiquetas</i>,
-usa el que prefieras)
-para evitar tener que recordar
-qu&eacute; n&uacute;mero era qu&eacute; localidad, objeto ... etc. Se puede
-utilizar ese identificador en lugar del n&uacute;mero, en cualquier lugar donde antes
-se utilizaba ese n&uacute;mero.
-</p>
+A la hora de definir una localidad, o un objeto, o un mensaje en SCE PAWS, puede aprovecharse para definir un nuevo identificador. Por ejemplo:
 
+<pre>**/LTX**
 
-<p>
-A la hora de definir una localidad, o un objeto, o un mensaje en SCE PAWS,
-puede aprovecharse para definir un nuevo identificador. Por ejemplo:
-</p>
+**/0** = lIntro
+¡Bienvenido a CutreAventura! ... diviértete ,,,
 
-
-<p>
-<pre>
-<b>/LTX</b>
-
-<b>/0</b> = lIntro
-&iexcl;Bienvenido a CutreAventura! ... divi&eacute;rtete ,,,
-
-<b>/1</b> = lCasa
+**/1** = lCasa
 Una casa ...
-<b>/2</b> = lBosque(bosque.jpg, bosque.mod)
+**/2** = lBosque(bosque.jpg, bosque.mod)
 Un bosque oscuro y tenebroso ...
-<b>/3</b> = lPozo(pozo.jpg)
+**/3** = lPozo(pozo.jpg)
 Un pozo oscuro y tenebroso ...
-<b>/4</b> = lPrado(prado.mod)
+**/4** = lPrado(prado.mod)
 Un verde prado se extiende a tus pies.
-Te sientes extasiado por la m&uacute;sica que puede oirse brotando de un &aacute;rbol ...
+Te sientes extasiado por la música que puede oirse brotando de un árbol ...
 
-; m&aacute;s cosas ...
-<b>/OTX</b>
-<b>/1</b> = oLlave
+; más cosas ...
+**/OTX**
+**/1** = oLlave
 
-; m&aacute;s cosas ...
-<b>/MSG</b>
-<b>/1</b> = mCasa
-S&iacute;, es una casa
-<b>/2</b> = mLlave
+; más cosas ...
+**/MSG**
+**/1** = mCasa
+Sí, es una casa
+**/2** = mLlave
 No puedes coger la llave, porque es rosa.
 
-; m&aacute;s cosas ...
-<b>/PRO</b> 0
+; más cosas ...
+**/PRO** 0
 EXAMINA CASA AT lCasa 
-&nbsp;&nbsp;&nbsp;&nbsp;MESSAGE mCasa
-&nbsp;&nbsp;&nbsp;&nbsp;DONE
+    MESSAGE mCasa
+    DONE
 COGE LLAVE PRESENT oLlave
-&nbsp;&nbsp;&nbsp;&nbsp;MESSAGE mLlave
-&nbsp;&nbsp;&nbsp;&nbsp;DONE
+    MESSAGE mLlave
+    DONE
 
-<b>/PRO</b> 1
+**/PRO** 1
 _  _  AT lIntro
-&nbsp;&nbsp;&nbsp;&nbsp;ANYKEY
-&nbsp;&nbsp;&nbsp;&nbsp;GOTO lCasa
-&nbsp;&nbsp;&nbsp;&nbsp;DESC
-&nbsp;&nbsp;&nbsp;&nbsp;DONE
+    ANYKEY
+    GOTO lCasa
+    DESC
+    DONE
 </pre>
-</p>
 
+La forma definir identificadores (o etiquetas, como quieras llamarlos/as), por tanto, es como sigue, aprovechando el indicador de número de ítem de SCE PAWS;
 
-<p>
-La forma definir identificadores (o etiquetas, como quieras llamarlos/as), por tanto,
-es como sigue, aprovechando el indicador de n&uacute;mero
-de &iacute;tem de SCE PAWS;
-</p>
+`**/n** = id_localidad[([id_dibujo | id_sonido] [, [id_dibujo | id_sonido]])]`
 
+Así, si se trata de una localidad, existe la posibilidad de definir un gráfico y una música para esa localidad, que aparecerán instantáneamente en nuestra aventura, al entrar en ella. El orden de declaración de ese gráfico o música es indiferente, ya que txtPAWS deduce que es un gráfico o sonido según su extensión. Así, también es posible poner sólo música o sólo gráfico, o incluso nada en absoluto, claro está.
 
-<p>
-<code>
-<b>/n</b> = id_localidad[([id_dibujo | id_sonido] [, [id_dibujo | id_sonido]])]
-</code>
-</p>
+Nótese que txtPAWS sustituirá cualquier aparición del identificador en cualquier situación, así que es mejor asegurarse de que el identificador no va a ser utilizado en un mensaje, la descripción de la localidad ... Una forma de asegurarse de esto es poniéndole un prefijo, como se observa en el ejemplo de arriba, a cada identificador: 'o' u 'obj' para los objetos, 'l' o 'loc' para las localidades, 'm' o 'msg' para los mensajes ...
 
+Es importante tener en cuenta que los identificadores son **globales**, es decir, deben de ser únicos. Por poner un ejemplo, no se le puede llamar a una localidad "casa", y a un objeto o bandera "casa" ... txtPAWS avisará con un error si esto se produjera.  
+Por otra parte, también es necesario tener en cuenta que txtPAWS distingue entre mayúsculas y minúsculas.
 
-<p>
-As&iacute;, si se trata de una localidad, existe la posibilidad de definir un gr&aacute;fico
-y una m&uacute;sica para esa localidad, que aparecer&aacute;n instant&aacute;neamente en nuestra aventura,
-al entrar en ella. El orden de declaraci&oacute;n de ese gr&aacute;fico o m&uacute;sica es
-indiferente, ya que txtPAWS deduce que es un gr&aacute;fico o sonido seg&uacute;n su extensi&oacute;n.
-As&iacute;, tambi&eacute;n es posible poner s&oacute;lo m&uacute;sica o s&oacute;lo gr&aacute;fico, o incluso nada
-en absoluto, claro est&aacute;.
-</p>
+En este ejemplo, los identificadores que se han colocado en lugar de los números, en las tablas de respuestas y las de procesos, serán sustituidos de manera transparente por los números a los que se corresponden, quedando así:
 
-
-<p>
-N&oacute;tese que txtPAWS sustituir&aacute; cualquier aparici&oacute;n del identificador en cualquier
-situaci&oacute;n, as&iacute; que es mejor asegurarse de que el identificador no va a ser
-utilizado en un mensaje, la descripci&oacute;n de la localidad ... Una forma de
-asegurarse de esto es poni&eacute;ndole un prefijo, como se observa en el ejemplo de
-arriba, a cada identificador: 'o' u 'obj' para los objetos, 'l' o 'loc' para las
-localidades, 'm' o 'msg' para los mensajes ...
-</p>
-
-
-<p>
-Es importante tener en cuenta que los identificadores son <b>globales</b>, es decir,
-deben de ser &uacute;nicos. Por poner un ejemplo, no se le puede llamar a una localidad
-"casa", y a un objeto o bandera "casa" ... txtPAWS avisar&aacute; con un error si esto
-se produjera.
-<br>
-
-
-Por otra parte, tambi&eacute;n es necesario tener en cuenta que txtPAWS distingue
-entre may&uacute;sculas y min&uacute;sculas.
-</p>
-
-
-<p>
-En este ejemplo, los identificadores que se han colocado en lugar
-de los n&uacute;meros, en las tablas de respuestas y las de procesos,
-ser&aacute;n sustituidos de manera transparente por
-los n&uacute;meros a los que se corresponden, quedando as&iacute;:
-</p>
-
-
-<p>
-<pre>
-<b>/PRO</b> 0
+<pre>**/PRO** 0
 EXAMINA CASA
-&nbsp;&nbsp;&nbsp;&nbsp;AT 1
-&nbsp;&nbsp;&nbsp;&nbsp;MESSAGE 1
-&nbsp;&nbsp;&nbsp;&nbsp;DONE
+    AT 1
+    MESSAGE 1
+    DONE
 COGE LLAVE
-&nbsp;&nbsp;&nbsp;&nbsp;PRESENT 1
-&nbsp;&nbsp;&nbsp;&nbsp;MESSAGE 2
-&nbsp;&nbsp;&nbsp;&nbsp;DONE
+    PRESENT 1
+    MESSAGE 2
+    DONE
 
-<b>/PRO</b> 1
+**/PRO** 1
 _  _ 
-&nbsp;&nbsp;&nbsp;&nbsp;AT 0
-&nbsp;&nbsp;&nbsp;&nbsp;ANYKEY
-&nbsp;&nbsp;&nbsp;&nbsp;GOTO 1
-&nbsp;&nbsp;&nbsp;&nbsp;DESC
-&nbsp;&nbsp;&nbsp;&nbsp;DONE
+    AT 0
+    ANYKEY
+    GOTO 1
+    DESC
+    DONE
 </pre>
-</p>
 
+Además, al haberse definido gráficos y música, será generado el fichero de recursos correspondiente, de manera automática. Si estás utilizando Superglús, eso quiere decir que sólo debes preocuparte de que los ficheros de música y de gráficos se encuentren en el mismo directorio que la aventura, y nada más.
 
-<p>
-Adem&aacute;s, al haberse definido gr&aacute;ficos y m&uacute;sica, ser&aacute; generado el fichero
-de recursos correspondiente, de manera autom&aacute;tica. Si est&aacute;s utilizando
-Supergl&uacute;s, eso quiere decir que s&oacute;lo debes preocuparte de que los ficheros
-de m&uacute;sica y de gr&aacute;ficos
-se encuentren en el mismo directorio que la aventura, y nada m&aacute;s.
-</p>
+## Introducción
 
+Esta documentación debería acompañar al programa txtPAWS. txtPAWS es un complemento para Paguaglús y Superglús. Si bien no es necesario utilizarlo para programar en estos sistemas, (ya que éstos admiten formato SCE PAWS), es mucho más cómodo puesto que facilita el trabajo enormemente.
 
-<p>
-</p>
+Se trata, finalmente, de poder utilizar nombres de objetos, localidades y mensajes para referirse a esos objetos en lugar de por sus números de definición en SCE PAWS. También permite dividir un fichero SCE PAWS en trozos, haciendo más manejable el código.
 
+Para saber más acerca de los términos aquí empleados, y sobre qué es una aventura conversacional, consúltese la web del [CAAD](http://pagina.de/caad/)
 
-<h2>Introducci&oacute;n</h2>
-
-
-
-<p>
-Esta documentaci&oacute;n deber&iacute;a acompa&ntilde;ar al programa txtPAWS. txtPAWS es un complemento
-para Paguagl&uacute;s y Supergl&uacute;s. Si bien no es necesario utilizarlo para programar en
-estos sistemas, (ya que &eacute;stos admiten formato SCE PAWS), es mucho m&aacute;s c&oacute;modo
-puesto que facilita el trabajo enormemente.
-</p>
-
-
-<p>
-Se trata, finalmente, de poder utilizar nombres de objetos, localidades y mensajes para
-referirse a esos objetos en lugar de por sus n&uacute;meros de definici&oacute;n en
-SCE PAWS. Tambi&eacute;n permite dividir un fichero SCE PAWS en trozos, haciendo
-m&aacute;s manejable el c&oacute;digo.
-</p>
-
-
-<p>
-Para saber m&aacute;s acerca de los t&eacute;rminos aqu&iacute; empleados, y sobre qu&eacute; es una
-aventura conversacional, cons&uacute;ltese la web del
-<a href="http://pagina.de/caad/">CAAD</a>
-</p>
-
-
-<p>
 El formato de entrada es SCE PAWS (fichero *.sce), modificado, un fichero *.txp
-</p>
 
+La salida comprende: 1\. Un fichero .sce con comentarios según las sustituciones. Cada sustitución e inclusión de fichero que se realiza supone incluir un comentario en el punto del programa en el que se produjo. Así: ``` #include objetos.txp EXAMI ANCHOA     PRESENT objAnchoa     MESSAGE msgAnchoa_desc     DONE ```
 
-<p>
-La salida comprende:
-</p>
+Pasa a ser: ``` ;#include objetos.txp ... (contenido de objetos.txp) ... EXAMI ANCHOA     PRESENT 5 ; sust(objAnchoa)     MESSAGE 32 ; sust(msgAnchoa_desc)     DONE ``` 2\. Un fichero .log. Este fichero es sólo informativo. En caso de producirse un error, contiene la información de ese error. Contiene mucha otra información incluso en caso de una compilación correcta.
 
+El fichero .sce generado no es exactamente igual al original, se recomienda guardar siempre el fichero .txp, pues requeriría bastante esfuerzo (aunque sería posible) reconstruirlo.
 
-<ol>
+*   PawseZ
+*   Paguaglús:
+*   Superglús:  
+    [http://caad.es/superglus/](http://caad.es/superglus/)
+*   PAWS y SCE PAWS:  
+    [http://www.nostalgia8.org/download/adv-creators/paw/advent.htm](http://www.nostalgia8.org/download/adv-creators/paw/advent.htm)
 
+El formato de SCE, _pawcomp_ y _pawint_ son copyright de <u>Graham Yeandle</u>.
 
+Un fichero SCE generado con txtPAWS o directamente escrito sin utilizar txtPAWS sirve de entrada para al menos tres compiladores importantes:
 
-        <li><u>un fichero .sce</u> con comentarios seg&uacute;n las sustituciones. Cada
-sustituci&oacute;n e inclusi&oacute;n de fichero que se realiza supone incluir un comentario
-en el punto del programa en el que se produjo. As&iacute;:
-    
-    
-    <p>
-    <pre>
-#include objetos.txp
+1.  Paguaglús/Superglús. Generan directamente código .ulx, es decir, código para la máquina Glulx. (Esta opción ya no es muy recomendable). Son los compiladores para los cuáles txtPAWS ha sido realizado.
+2.  El compilador pawseZ de Zak, que genera código inform a partir de un archivo .sce. Esta opción podría ser recomendable, ya que inform puede generar tanto ficheros .z5 (máquina Z) como .ulx (máquina Glulx). Sin embargo, el proyecto pawseZ, pese a ser funcional, es un proyecto sin soporte actualmente.
+3.  El de Graham Yeandle para MS-DOS, _pawcomp_. Genera un fichero .pdb que se puede ejecutar con pawint (esta opción no es muy recomendable). _pawcomp y pawint_ están limitados a aventuras en modo texto, de 32k, sin gráficos ni sonidos, y con una apariencia, en general, bastante pobre.
+4.  Superglús es el sistema que ha recogido el testigo, y para el cual se ha probado txtPAWS.
 
-EXAMI ANCHOA
-&nbsp;&nbsp;&nbsp;&nbsp;PRESENT objAnchoa
-&nbsp;&nbsp;&nbsp;&nbsp;MESSAGE msgAnchoa_desc
-&nbsp;&nbsp;&nbsp;&nbsp;DONE
-    </pre>
-<p>
-Pasa a ser:
-</p>
-    <pre>
-;#include objetos.txp
-...
-(contenido de objetos.txp)
-...
-EXAMI ANCHOA
-&nbsp;&nbsp;&nbsp;&nbsp;PRESENT 5 ; sust(objAnchoa)
-&nbsp;&nbsp;&nbsp;&nbsp;MESSAGE 32 ; sust(msgAnchoa_desc)
-&nbsp;&nbsp;&nbsp;&nbsp;DONE
-    </pre>
-  </li>
+## Instrucciones de manejo
 
+### Ejecución desde línea de comando
 
-  <li><u>un fichero .log</u>. Este fichero es s&oacute;lo informativo. En caso de
-producirse un error, contiene la informaci&oacute;n de ese error. Contiene mucha otra
-informaci&oacute;n incluso en caso de una compilaci&oacute;n correcta.
-  </li>
+La ejecución, independientemente del sistema, se hace de la siguiente forma:
 
-
-</ol>
-
-
-
-<p>
-El fichero .sce generado no es exactamente igual al original, se recomienda
-guardar siempre el fichero .txp, pues requerir&iacute;a bastante esfuerzo
-(aunque ser&iacute;a posible) reconstruirlo.
-</p>
-
-
-<p>
-</p>
-
-
-<ul>
-
-
-
-  <li>PawseZ
-  </li>
-
-
-  <li>Paguagl&uacute;s:
-  </li>
-
-  <li>Supergl&uacute;s:<br>
-
-
-
-        <a href="http://caad.es/superglus/">http://caad.es/superglus/</a>         
-  </li>
-
-
-  <li>PAWS y SCE PAWS:<br>
-
-
-
-        <a href="http://www.nostalgia8.org/download/adv-creators/paw/advent.htm">http://www.nostalgia8.org/download/adv-creators/paw/advent.htm</a>
-  </li>
-
-
-</ul>
-
-
-
-<p>
-El formato de SCE, <i>pawcomp</i> y <i>pawint</i> son copyright de <u>Graham Yeandle</u>.
-</p>
-
-
-<p>
-Un fichero SCE generado con txtPAWS o directamente escrito sin utilizar txtPAWS
-sirve de entrada para al menos tres compiladores importantes:
-</p>
-
-
-<ol>
-
-
-
-        <li>Paguagl&uacute;s/Supergl&uacute;s. Generan directamente c&oacute;digo .ulx, es decir, c&oacute;digo para la
-m&aacute;quina Glulx. (Esta opci&oacute;n ya no es muy recomendable). Son los compiladores para los
-cu&aacute;les txtPAWS ha sido realizado.
-        </li>
-
-
-  <li>El compilador pawseZ de Zak, que genera c&oacute;digo inform a partir de un
-archivo .sce. Esta opci&oacute;n podr&iacute;a ser recomendable, ya que inform puede generar
-tanto ficheros .z5 (m&aacute;quina Z) como .ulx (m&aacute;quina Glulx). Sin embargo, el proyecto
-pawseZ, pese a ser funcional, es un proyecto sin soporte actualmente.
-        </li>
-
-
-  <li>El de Graham Yeandle para MS-DOS, <i>pawcomp</i>. Genera un fichero .pdb que
-se puede ejecutar con pawint (esta opci&oacute;n no es muy recomendable). <i>pawcomp y 
-pawint</i> est&aacute;n limitados a aventuras en modo texto, de 32k, sin gr&aacute;ficos ni
-sonidos, y con una apariencia, en general, bastante pobre.
-  </li>
-
-<li>Superglús es el sistema que ha recogido el testigo, y para el cual se ha probado txtPAWS.</li>
-
-
-</ol>
-
-
-
-<p>
-
-</p>
-
-
-<h2>Instrucciones de manejo</h2>
-
-
-<br>
-
-
-
-<h3>Ejecuci&oacute;n desde l&iacute;nea de comando</h3>
-
-
-
-<p>
-La ejecuci&oacute;n, independientemente del sistema, se hace de la siguiente forma:
-</p>
-
-
-<p>
-<pre>
-$ txtpaws [-MAXNUMLOCS=n] [-INFORM] [-DEBUG] [-CLEAN] [-QUIET] [-MOTR] &lt;nombre_fichero&gt;
-$ txtpaws [-I&lt;rutas_de_b&uacute;squeda_separadas_por_comas&gt;] [-o&lt;nombre_del_SCE_final&gt;] &lt;nombre_fichero&gt;
+<pre>$ txtpaws [-MAXNUMLOCS=n] [-INFORM] [-DEBUG] [-CLEAN] [-QUIET] [-MOTR] <nombre_fichero>
+$ txtpaws [-I<rutas_de_búsqueda_separadas_por_comas>] [-o<nombre_del_SCE_final>] <nombre_fichero>
 </pre>
-</p>
 
-
-<p>
 Por ejemplo, suponiendo una aventura en un archivo "legado.txp":
-</p>
 
-
-<p>
-<pre>
-$ txtpaws legado.txp
+<pre>$ txtpaws legado.txp
 $ txtpaws -MAXNUMLOCALIDADES=1024 legado.txp
 </pre>
-</p>
 
-
-<p>
 Otro ejemplo, suponiendo una aventura en Inform en un archivo "abismo.txp":
-</p>
 
-
-<p>
-<pre>
-$ txtpaws -INFORM abismo.txp
+<pre>$ txtpaws -INFORM abismo.txp
 </pre>
 
-</p>
+`txtPAWS` sin parámetros indica la sintaxis a utilizar.
 
+Opciones:
 
-<p>
-<code>txtPAWS</code> sin par&aacute;metros indica la sintaxis a utilizar.
-</p>
+*   **MAXNUMLOCALIDADES=x**: Se trata de indicar el máximo número de localidades (x) que el intérprete de PAWS es capaz de tratar. Normalmente, este número es, por defecto, 256\. A la hora de escribir esta documentación, tanto Paguaglús, como Superglús, como SCE Paws mantienen ese límite de localidades. Sin embargo, tratando de no limitar la herramienta para el futuro, este límite es modificable con la presente opción.
+*   **INFORM**: Esta opción debe activarse si se emplea txtPAWS con Inform, de manera que txtPAWS utiliza un "estilo" alternativo, considerando '!' como carácter de comentario, y poniendo ".inf" como extensión de salida al fichero de la aventura en Inform.
+*   **DEBUG**: Esta opción provoca que el programa genere en el archivo final el número de línea original en el archivo TXP. Esto es de utilidad cuando se emplean macros en el código fuente, lo que obviamente desincroniza la numeración de líneas del archivo original con el del archivo final. Esto es importante para los entornos integrados, como Superglús.
+*   **QUIET**: Sólo es útil si se desea que no se genere ningún mensaje más allá que los necesarios. Es decir, si la compilación es un éxito, no se generará ningún mensaje por pantalla. En otro caso, se visualizarán exclusivamente los mensajes de error.
+*   **CLEAN**: La opción CLEAN impide que txtPAWS genere todos los archivos de log. Esto puede ser útil para aquellos usuarios que se pierden entre todos los archivos generados por txtPAWS. También puede ser útil en algunos casos en los entornos integrados como Superglús.
+*   **I**: La opción I permite especificar rutas donde txtPAWS pueda encontrar los ficheros de recursos. Esto no es necesario para que txtPAWS los cargue, sino para que coloque sus rutas correctas en el fichero de recursos (.blc). Las rutas deben estar separadas por comas, debiendo recordarse no incluir ningún espacio.
+*   **O/o**: La opción o (u 'O' mayúscula) permite especificar el nombre del archivo para el SCE final, incluyendo una ruta [opcional] para el mismo. Esto se tiene en cuenta a la hora de crear el fichero de recursos.
 
+**NOTA**: _Si se está utilizando Superglús, entonces no es necesario invocar a txtPAWS, puesto que Superglús se encarga de hacerlo de manera transparente al usuario_.
 
-<p>Opciones:</p>
+### Incluir otros ficheros
 
+Para hacer esto, debe escribirse la siguiente línea, en el lugar donde se desea que el fichero sea incluido.
 
-<ul>
+`#include <nomfich>`  
+ó  
+`#include "<nomfich>"`
 
-
-
-  <li><b>MAXNUMLOCALIDADES=x</b>: Se trata de indicar 
-el m&aacute;ximo n&uacute;mero de localidades (x) que el
-int&eacute;rprete de PAWS es capaz de tratar. Normalmente, este n&uacute;mero es, 
-por defecto, 256. A la hora de escribir esta documentaci&oacute;n, tanto Paguagl&uacute;s,
-como Supergl&uacute;s, como SCE Paws mantienen ese l&iacute;mite de localidades. Sin embargo,
-tratando de no limitar la herramienta para el futuro, este l&iacute;mite es
-modificable con la presente opci&oacute;n.
-  </li>
-
-
-  <li><b>INFORM</b>: Esta opci&oacute;n debe activarse si se emplea txtPAWS con Inform,
-de manera que txtPAWS utiliza un "estilo" alternativo, considerando '!' como
-car&aacute;cter de comentario, y poniendo ".inf" como extensi&oacute;n de salida al
-fichero de la aventura en Inform.
-  </li>
-
-
-  <li><b>DEBUG</b>: Esta opci&oacute;n provoca que el programa genere
-en el archivo final el n&uacute;mero de l&iacute;nea original en el
-archivo TXP. Esto es de utilidad cuando se emplean macros en el
-c&oacute;digo fuente, lo que obviamente desincroniza la
-numeraci&oacute;n de l&iacute;neas del archivo original con el del
-archivo final. Esto es importante para los entornos integrados, como
-Supergl&uacute;s.
-  </li>
-
-
-  <li><b>QUIET</b>: S&oacute;lo es &uacute;til si se desea que no se
-genere ning&uacute;n mensaje m&aacute;s all&aacute; que los necesarios.
-Es decir, si la compilaci&oacute;n es un &eacute;xito, no se
-generar&aacute; ning&uacute;n mensaje por pantalla. En otro caso, se
-visualizar&aacute;n exclusivamente los mensajes de error.
-  </li>
-
-
-  <li><b>CLEAN</b>: La opci&oacute;n CLEAN impide que txtPAWS genere
-todos los archivos de log. Esto puede ser &uacute;til para aquellos
-usuarios que se pierden entre todos los archivos generados por txtPAWS.
-Tambi&eacute;n puede ser &uacute;til en algunos casos en los entornos
-integrados como Supergl&uacute;s.
-  </li>
-
-
-  <li><b>I</b>: La opci&oacute;n I permite especificar rutas donde
-txtPAWS pueda encontrar los ficheros de recursos. Esto no es necesario
-para que txtPAWS los cargue, sino para que coloque sus rutas correctas
-en el fichero de recursos (.blc). Las rutas deben estar separadas por
-comas, debiendo recordarse no incluir ning&uacute;n espacio.
-  </li>
-
-
-  <li><b>O/o</b>: La opci&oacute;n o (u 'O' may&uacute;scula) permite
-especificar el nombre del archivo para el SCE final, incluyendo una
-ruta [opcional] para el mismo. Esto se tiene en cuenta a la hora de
-crear el fichero de recursos.
-  </li>
-
-
-</ul>
-
-
-
-<b>NOTA</b>: <i>Si se est&aacute; utilizando Supergl&uacute;s, entonces no es necesario
-invocar a txtPAWS, puesto que Supergl&uacute;s se encarga de hacerlo de manera
-transparente al usuario</i>.
-<p>
-&nbsp;
-</p>
-
-
-<p>
-</p>
-
-
-<h3>Incluir otros ficheros</h3>
-
-
-
-<p>
-Para hacer esto, debe escribirse la siguiente l&iacute;nea, en el lugar donde se desea
-que el fichero sea incluido.
-</p>
-
-
-<p>
-<code>#include &lt;nomfich&gt;</code>
-<br>
-
-
-&oacute;
-<br>
-
-
-<code>#include "&lt;nomfich&gt;"</code>
-</p>
-
-
-<p>
 Por ejemplo:
-</p>
 
+`#include sysmsg.txp`  
+`#include "/usr/includes/superglus/start.txp"`  
+`#include "c:\superglus\includes\start.txp"`
 
-<p>
-<br>
+EL nombre del fichero no puede incluir espacios, si se emplea la primera forma (sin comillas). Por otra parte, el nombre de fichero debe incluir toda la información necesaria, incluso el _path completo_ si no está en el mismo directorio, siendo en ese caso la forma más aconsejada la segunda (con comillas). La palabra clave a utilizar puede ser `##include` o `#include`.  
+Ésto permite factorizar el típico SCE dividido en secciones en varios ficheros más manejables.  
+También, dependiendo de la habilidad del programador, se podrían definir _librerías_, aunque hay que tener presente que las limitaciones de PAWS siguen siendo las mismas, `#include` simplemente incluye un fichero de texto en la línea en la que se encuentra.
 
+**NOTA:** _Esta facilidad no es de demasiada utilidad si se está usando Superglús, ya que el mismo editor divide el fichero en sus secciones (mensajes, localidades, objetos ...)_.
 
-<code>#include sysmsg.txp</code>
-<br>
+### Definición de identificadores
 
+#### Introducción
 
-<code>#include "/usr/includes/superglus/start.txp"</code>
-<br>
+Al comienzo del programa, antes de cualquier otra sección se puede hacer cualquier definición, objeto, localidad o mensaje y NO se comprueba su validez. Son total responsabilidad del programador. Esta sección se denomina _DEF_.
 
+La sintaxis genérica es:
 
-<code>#include "c:\superglus\includes\start.txp"</code>
-</p>
+`#define [obj|flg|loc|msg|snd|msc|pic|grf|const|macro] identificador [=] <numero> | "<texto>"`
 
+Es posible utilizar `#define`, y `##define`, así como el signo igual, que es opcional.  
+Normalmente, al identificador o etiqueta se le asocia un número, mientras que en el caso concreto de una macro, se le asocia un texto.
 
-<p>
-EL nombre del fichero no puede incluir espacios, si se emplea la primera forma
-(sin comillas). Por otra parte, el nombre de fichero debe incluir toda la
-informaci&oacute;n necesaria, incluso el
-<i>path completo</i> si no est&aacute; en el mismo directorio, siendo en ese caso la
-forma m&aacute;s aconsejada la segunda (con comillas). La palabra clave a utilizar
-puede ser <code>##include</code> o <code>#include</code>.
-<br>
+Es importante tener en cuenta que los identificadores son **globales**, es decir, deben de ser únicos. Por poner un ejemplo, no se le puede llamar a una localidad "casa", y a un objeto o bandera "casa" ... txtPAWS avisará con un error si esto se produjera.  
+Por otra parte, también es necesario tener en cuenta que txtPAWS distingue entre mayúsculas y minúsculas.
 
+Nótese que también es posible, en el caso de localidades, objetos y mensajes, definirlos símplemente utilizando el número de PAWS, tal y como se explica en la sección de comienzo. Así:
 
-
-&Eacute;sto permite factorizar el t&iacute;pico SCE dividido en secciones en varios ficheros
-m&aacute;s manejables.
-<br>
-
-
-
-Tambi&eacute;n, dependiendo de la habilidad del programador, se podr&iacute;an definir
-<i>librer&iacute;as</i>,
-aunque hay que tener presente que las limitaciones de PAWS siguen siendo las
-mismas, <code>#include</code> simplemente incluye un fichero de texto en la
-l&iacute;nea en la que se encuentra.
-</p>
-
-
-<p>
-<b>NOTA:</b> <i>Esta facilidad no es de demasiada utilidad si se est&aacute; usando
-Supergl&uacute;s, ya que
-el mismo editor divide el fichero en sus secciones (mensajes, localidades,
-objetos ...)</i>.
-</p>
-
-
-<p>
-</p>
-
-
-<h3>Definici&oacute;n de identificadores</h3>
-
-
-
-<h4>Introducci&oacute;n</h4>
-
-
-
-Al comienzo del programa, antes de cualquier otra secci&oacute;n se puede hacer
-cualquier definici&oacute;n, objeto, localidad o mensaje y NO se comprueba su validez.
-Son total responsabilidad del programador. Esta secci&oacute;n se denomina <i>DEF</i>.
-<p>
-La sintaxis gen&eacute;rica es:
-</p>
-
-
-<p>
-<code>#define [obj|flg|loc|msg|snd|msc|pic|grf|const|macro] identificador [=]
-&lt;numero&gt; | "&lt;texto&gt;"</code>
-
-</p>
-
-
-<p>
-Es posible utilizar <code>#define</code>, y <code>##define</code>, as&iacute; como
-el signo igual, que es opcional.
-<br>
-
-
-Normalmente, al identificador o etiqueta se le asocia un n&uacute;mero, mientras
-que en el caso concreto de una macro, se le asocia un texto.
-</p>
-
-
-<p>
-Es importante tener en cuenta que los identificadores son <b>globales</b>, es decir,
-deben de ser &uacute;nicos. Por poner un ejemplo, no se le puede llamar a una localidad
-"casa", y a un objeto o bandera "casa" ... txtPAWS avisar&aacute; con un error si esto
-se produjera.
-<br>
-
-
-Por otra parte, tambi&eacute;n es necesario tener en cuenta que txtPAWS distingue
-entre may&uacute;sculas y min&uacute;sculas.
-</p>
-
-
-<p>
-N&oacute;tese que tambi&eacute;n es posible, en el caso de localidades, objetos y mensajes,
-definirlos s&iacute;mplemente utilizando el n&uacute;mero de PAWS, tal y como se explica en
-la secci&oacute;n de comienzo. As&iacute;:
-</p>
-
-
-<p>
-<pre>
-<b>/LTX</b>
-<b>/0</b> = locInicial
+<pre>**/LTX**
+**/0** = locInicial
 ** Aventura **
-<b>/1</b> = locCasa
-Una casa de ladrillos rojos se sit&uacute;a en frente de ti. Adem&aacute;s, puedes ver un
-buz&oacute;n.
+**/1** = locCasa
+Una casa de ladrillos rojos se sitúa en frente de ti. Además, puedes ver un
+buzón.
 </pre>
 
-<p>
-Esto definir&iacute;a <code>locInicial</code> y <code>locCasa</code> como localidades
-con los identificadores 0 y 1, respectivamente.
-</p>
+Esto definiría `locInicial` y `locCasa` como localidades con los identificadores 0 y 1, respectivamente.
 
-
-<p>
 Otro ejemplo sobre localidades:
-</p>
 
+`#define loc locInicial = 0`
 
-<p>
-<code>#define loc locInicial = 0</code>
-</p>
+En las secciones de objetos, localidades, procesos y mensajes, se pueden definir identificadores: Se aconseja dejar líneas de separación con ';' (el comentario). Así:
 
-
-<p>
-En las secciones de objetos, localidades, procesos y mensajes, se pueden definir identificadores:
-Se aconseja dejar l&iacute;neas de separaci&oacute;n con ';' (el comentario). As&iacute;:
-</p>
-
-
-<p>
-<pre>
-<b>/LTX</b>
-<b>/1</b>
+<pre>**/LTX**
+**/1**
 ...
-<b>/21</b>
-esta localidad es una cueva fr&iacute;a
-#define loc locCuevaFria 21<br>
+**/21**
+esta localidad es una cueva fría
+#define loc locCuevaFria 21  
+
 ;
 </pre>
-</p>
 
+Se comprueba que es un id de localidad ('loc') definida dentro de la localidad, y que el número se corresponde con la localidad actual, para evitar errores.
 
-<p>
-Se comprueba que es un id de localidad ('loc') definida dentro de la localidad, y que
-el n&uacute;mero se corresponde con la localidad actual, para evitar errores.
-</p>
+El tutorial del ticket de PAWS se acompaña como ejemplo, con el nombre `mt.txp`.
 
+#### Definición de sustituciones en profundidad
 
-<p>
-El tutorial del ticket de PAWS se acompa&ntilde;a como ejemplo, con el nombre
-<code>mt.txp</code>.
-</p>
+*   obj = objeto  
+    Se define en la sección de objetos (OBJ), o en la sección de texto de objetos (OTX). Permite referirse a un objeto (un número de 0 a 255) mediante un identificador.
 
+    <pre>**/OBJ**
+    **/0**    1 1      _       _      candelabro _
+    #define obj objCandelabro = 0
+    </pre>
 
-<p>
+    Ó, también:
 
+    <pre>**/OBJ**
+    **/0** = objCandelabro   1 1      _       _      candelabro _
+        </pre>
 
+    Ó, incluso:
 
-</p>
+    <pre>**/OTX**
+    **/0** = objCandelabro
+    un candelabro.
+        </pre>
 
+    Más tarde, puede reemplazarse con:
 
-<h4>Definici&oacute;n de sustituciones en profundidad</h4>
+    <pre>ENCIENDE CANDELABRO
+        PRESENT objCandelabro
+        MESSAGE msgCandelabro_encendido_desc
+        DONE
+        </pre>
 
+*   flg = bandera  
+    Se define en la sección de procesos (es el único tipo que se permite definir en la sección de procesos). Permite referirse a un bandera (un número de 0 a 255) mediante un identificador.
 
+    <pre>**/PRO** 0
+    #define flg flgPuerta_abierta = 80
+        </pre>
 
-<ul>
+    Más tarde, puede reemplazarse con:
 
+    <pre>ABRE PUERTA
+        AT locBiblio
+        PRESENT objLlave
+        EQ flgPuerta_abierta 1
+        MESSAGE msgPuerta_abierta_desc
+        DONE
+        </pre>
 
+*   loc = localidad  
+    Se define en la sección de localidades. Permite referirse a un localidad (un número de 0 a 255) mediante un identificador.
 
-  
-  
-  <p></p>
+    <pre>**/LTX**
+    **/1**
+    #define loc locBiblio = 1
+    La biblioteca de esta gran casa.
+        </pre>
 
+    O, también:
 
-  <li> obj = objeto<br>
+    <pre>      
 
-
-
-Se define en la secci&oacute;n de objetos (OBJ), o en la secci&oacute;n de texto de objetos
-(OTX). Permite referirse a un objeto (un n&uacute;mero de 0 a 255) mediante
-un identificador.
-    
-    
-    <p><pre>
-<b>/OBJ</b>
-<b>/0</b>    1 1      _       _      candelabro _
-#define obj objCandelabro = 0
-</pre></p>
-    <p>
-&Oacute;, tambi&eacute;n:
-    </p>
-    <p><pre>
-<b>/OBJ</b>
-<b>/0</b> = objCandelabro   1 1      _       _      candelabro _
-    </pre></p>
-
-    <p>
-&Oacute;, incluso:
-    </p>
-
-    <p><pre>
-<b>/OTX</b>
-<b>/0</b> = objCandelabro
-un candelabro.
-    </pre></p>
-    
-    <p>
-M&aacute;s tarde, puede reemplazarse con:
-    </p>
-    <p><pre>
-ENCIENDE CANDELABRO
-&nbsp;&nbsp;&nbsp;&nbsp;PRESENT objCandelabro
-&nbsp;&nbsp;&nbsp;&nbsp;MESSAGE msgCandelabro_encendido_desc
-&nbsp;&nbsp;&nbsp;&nbsp;DONE
-    </pre></p>
-  </li>
-  <li> flg = bandera<br>
-
-
-
-Se define en la secci&oacute;n de procesos (es el &uacute;nico tipo que se permite
-definir en la secci&oacute;n de procesos). 
-Permite referirse a un bandera (un n&uacute;mero de 0 a 255) mediante
-un identificador.
-    
-    
-    <p><pre>
-<b>/PRO</b> 0
-#define flg flgPuerta_abierta = 80
-    </pre></p>
-
-    <p>
-M&aacute;s tarde, puede reemplazarse con:
-    </p>
-
-    <p><pre>
-ABRE PUERTA
-&nbsp;&nbsp;&nbsp;&nbsp;AT locBiblio
-&nbsp;&nbsp;&nbsp;&nbsp;PRESENT objLlave
-&nbsp;&nbsp;&nbsp;&nbsp;EQ flgPuerta_abierta 1
-&nbsp;&nbsp;&nbsp;&nbsp;MESSAGE msgPuerta_abierta_desc
-&nbsp;&nbsp;&nbsp;&nbsp;DONE
-    </pre></p>
-  </li>
-
-
-  <li> loc = localidad<br>
-Se define en la secci&oacute;n de localidades. 
-Permite referirse a un localidad (un n&uacute;mero de 0 a 255) mediante
-un identificador.
-    
-    
-    <p><pre>
-<b>/LTX</b>
-<b>/1</b>
-#define loc locBiblio = 1
-La biblioteca de esta gran casa.
-    </pre></p>
-
-    <p>
-O, tambi&eacute;n:
-    </p>
-
-
-    
-    
-    <p><pre>
-    <br>
-<b>/LTX</b>
-<b>/1</b> = locBiblio
-La biblioteca de esta gran casa.
-    </pre></p>
-    <p>
-M&aacute;s tarde, puede reemplazarse con:
-    </p>
-    <p><pre>
-ABRE PUERTA
-&nbsp;&nbsp;&nbsp;&nbsp;AT biblio
-&nbsp;&nbsp;&nbsp;&nbsp;PRESENT llave
-&nbsp;&nbsp;&nbsp;&nbsp;EQ flgPuerta_abierta 1
-&nbsp;&nbsp;&nbsp;&nbsp;MESSAGE msgPuerta_abierta_desc
-&nbsp;&nbsp;&nbsp;&nbsp;DONE
-    </pre></p>
-  </li>
-
-
-  <li> msg = mensaje<br>
-
-Se define en la secci&oacute;n de mensajes. 
-Permite referirse a un mensaje (un n&uacute;mero de 0 a 2^31) mediante
-un identificador.
-    
-    
-    <p><pre>
-<b>/MTX</b>
-<b>/1</b>
-#define msg msgPuerta_abierta_desc 1
-Has abierto la puerta
-    </pre></p>
-
-
-    
-    
-    <p>
-M&aacute;s tarde, puede reemplazarse con:
-    </p>
-
-
-    
-    
-    <p><pre>
-ABRE PUERTA
-&nbsp;&nbsp;&nbsp;&nbsp;AT biblio
-&nbsp;&nbsp;&nbsp;&nbsp;PRESENT llave
-&nbsp;&nbsp;&nbsp;&nbsp;EQ flgPuerta_abierta 1
-&nbsp;&nbsp;&nbsp;&nbsp;MESSAGE msgPuerta_abierta_desc
-&nbsp;&nbsp;&nbsp;&nbsp;DONE
-    </pre></p>
-  </li>
-  <li> snd = sonido (se reproduce mediante el condacto <i>BEEP</i>)<br>
-
-Se define en la secci&oacute;n denominada DEF (ya que no est&aacute; asociado ni
-a una localidad ni a ninguna otra entidad).
-    <br>
-
-
-La zona DEF es la zona situada entre el comienzo del fichero y
-la l&iacute;nea <code>/CTL</code>. Es decir, el comienzo del fichero.
-Permite referirse a un sonido (un n&uacute;mero de 0 a 2^31) mediante
-un identificador.
-    <p><pre>
-#define snd puerta_abriendose.mod = 0
-<b>/CTL</b>
-    </pre></p>
-    <p>
-M&aacute;s tarde, puede reemplazarse con:
-    </p>
-    <p><pre>
-ABRE PUERTA
-&nbsp;&nbsp;&nbsp;&nbsp;AT locBiblio
-&nbsp;&nbsp;&nbsp;&nbsp;PRESENT objLlave
-&nbsp;&nbsp;&nbsp;&nbsp;EQ flgPuerta_abierta 1
-&nbsp;&nbsp;&nbsp;&nbsp;MESSAGE msgPuerta_abierta_desc
-&nbsp;&nbsp;&nbsp;&nbsp;BEEP puerta_abriendose.mod 0
-&nbsp;&nbsp;&nbsp;&nbsp;DONE
-    </pre></p>
-  </li>
-  <li> msc = m&uacute;sica ambiental (se reproduce autom&aacute;ticamente al entrar en la localidad)<br>
-Se define en la secci&oacute;n de localidades. 
-Permite referirse a un fichero de m&uacute;sica asociado a una localidad (un n&uacute;mero de 0 a 255) mediante
-un identificador.
-    
-    <p><pre>
-<b>/LTX</b>
-<b>/1</b> = locBiblio
-#define msc biblio.mod = 1
-La biblioteca de esta gran casa.
-    </pre></p>
-
-
-    
-    
-    <p>
-&Oacute;, tambi&eacute;n:
-    </p>
-    <p><pre>
-<b>/LTX</b>
-<b>/1</b> = locBiblio(biblio.mod)
-La biblioteca de esta gran casa.
-    </pre></p>
-    <p>
-&Oacute;, incluso:
-    </p>
-    <p><pre>
-<b>/LTX</b>
-<b>/1</b> = locBiblio(biblio.mod, biblio.jpg)
-La biblioteca de esta gran casa.
-    </pre></p>
-
-    <p>
-
-La m&uacute;sica ser&aacute; reproducida al entrar en la habitaci&oacute;n <i>locBiblio</i>. N&oacute;tese
-que el identificador <b>debe</b> coincidir con el nombre del fichero.
-
-
-    </p>
-  </li>
-
-
-  <li> pic = gr&aacute;fico (se pinta autom&aacute;ticamente al entrar en la localidad)
-Se define en la secci&oacute;n de localidades. 
-Permite referirse a un gr&aacute;fico para una localidad (un n&uacute;mero de 0 a 255) mediante
-un identificador.
-    
-    
-    <p><pre>
-<b>/LTX</b>
-<b>/1</b> = locBiblio
-#define msc biblio.mod = 1
-#define pic biblio.jpg = 1
-La biblioteca de esta gran casa.
-    </pre></p>
-
-
-    
-    
-    <p>
-O, tambi&eacute;n:
-    </p>
-
-
-    
-    
-    <p><pre>
-<b>/LTX</b>
-<b>/1</b> = locBiblio(biblio.jpg)
-La biblioteca de esta gran casa.
-    </pre></p>
-    <p>
-O, incluso:
-    </p>
-    <p><pre>
-<b>/LTX</b>
-<b>/1</b> = locBiblio(biblio.jpg, biblio.mod)
-La biblioteca de esta gran casa.
-    </pre></p>
-
-    <p>
-
-El gr&aacute;fico ser&aacute; pintado al entrar en la habitaci&oacute;n <i>locBiblio</i>. N&oacute;tese que
-el identificador <b>debe</b> coincidir con el nombre del fichero.
-
-
-    </p>
-  </li>
-
-
-  <li> grf = gr&aacute;fico (no est&aacute; relacionado con ninguna localidad)<br>
-
-
-
-Se define en la secci&oacute;n denominada DEF (ya que no est&aacute; asociado ni
-a una localidad ni a ninguna otra entidad).
-    <br>
-
-
-La zona DEF es la zona situada entre el comienzo del fichero y
-la l&iacute;nea <code>/CTL</code>. Es decir, el comienzo del fichero.
-Permite referirse a un gr&aacute;fico (un n&uacute;mero de 0 a 2^31) mediante
-un identificador.
-    
-    
-    <p><pre>
-#define grf puerta_abierta.jpg = 1
-<b>/CTL</b>
-    </pre></p>
-
-
-    
-    
-    <p>
-M&aacute;s tarde, puede reemplazarse con:
-    </p>
-
-
-    
-    
-    <p><pre>
-ABRE PUERTA
-&nbsp;&nbsp;&nbsp;&nbsp;AT locBiblio
-&nbsp;&nbsp;&nbsp;&nbsp;PRESENT objLlave
-&nbsp;&nbsp;&nbsp;&nbsp;EQ flgPuerta_abierta_sw 1
-&nbsp;&nbsp;&nbsp;&nbsp;MESSAGE msgPuerta_abierta_desc
-&nbsp;&nbsp;&nbsp;&nbsp;PICTURE puerta_abierta.jpg
-&nbsp;&nbsp;&nbsp;&nbsp;BEEP puerta_abriendose_snd 0
-&nbsp;&nbsp;&nbsp;&nbsp;ANYKEY
-&nbsp;&nbsp;&nbsp;&nbsp;DESC
-&nbsp;&nbsp;&nbsp;&nbsp;DONE
-    </pre></p>
-
-
-    
-    
-    <p>
-    <b>Nota:</b> <i>el c&oacute;digo 0 se refiere siempre al gr&aacute;fico que se pinta cuando
-el jugador est&aacute; a oscuras (de existir).</i>
-
-
-
-    </p>
-
-  </li>
-
-
-  <li> const = constante (no guarda relaci&oacute;n con objetos, localidades ...)<br>
-
-
-
-Se define en la secci&oacute;n denominada DEF (ya que no est&aacute; asociado ni
-a una localidad ni a ninguna otra entidad), o bien en cualquier
-secci&oacute;n /PRO.
-Es posible no dar ning&uacute;n valor a la constante, en cuyo caso pasa a valer cero.
-    
-    
-    <p><pre>
-#define const ALTA_RES
-<b>/CTL</b>
-<b>/PRO</b> 0
-#define const NUM_MAX_OBJETOS = 5
-    </pre></p>
-
-
-    
-    
-    <p>
-M&aacute;s tarde, puede reemplazarse con:
-    </p>
-
-
-    
-    
-    <p><pre>
-COGE _
-&nbsp;&nbsp;&nbsp;&nbsp;LT num_objetos_en_jugador NUM_MAX_OBJETOS
-&nbsp;&nbsp;&nbsp;&nbsp;AUTOG
-&nbsp;&nbsp;&nbsp;&nbsp;DONE
-    </pre></p>
-  </li>
-
-
-  <li> macro = macrosustituci&oacute;n (no guarda relaci&oacute;n con objetos, localidades ...)<br>
-
-
-
-Se define en la secci&oacute;n denominada DEF (ya que no est&aacute; asociado ni
-a una localidad ni a ninguna otra entidad), o bien en cualquier
-secci&oacute;n /PRO.
-    
-    
-    <p><pre>
-<b>/PRO</b> 0
-#define macro IF_jugadorEnLlevando "AT %1"
-&nbsp;&nbsp;&nbsp;&nbsp;+ "CARRIED %2"
-    </pre></p>
-
-    <p>
-M&aacute;s tarde, puede reemplazarse con:
-    </p>
-
-
-    
-    
-    <p><pre>
-COGE CERILLAS
-&nbsp;&nbsp;&nbsp;&nbsp;IF_jugadorEnLlevando&nbsp;(locBiblio, objCerillas)
-&nbsp;&nbsp;&nbsp;&nbsp;MESSAGE msgCoges_las_cerillas_desc
-&nbsp;&nbsp;&nbsp;&nbsp;AUTOG
-&nbsp;&nbsp;&nbsp;&nbsp;DONE
-    </pre></p>
-    <p>
-Es sustituido por:
-    </p>
-    <p><pre>
-COGE CERILLAS
-&nbsp;&nbsp;&nbsp;&nbsp;AT locBiblio
-&nbsp;&nbsp;&nbsp;&nbsp;CARRIED objCerillas 
-&nbsp;&nbsp;&nbsp;&nbsp;MESSAGE msgCoges_las_cerillas_desc
-&nbsp;&nbsp;&nbsp;&nbsp;AUTOG
-&nbsp;&nbsp;&nbsp;&nbsp;DONE
-    </pre></p>
-
-    <p>
-Y, finalmente, por (suponiendo que los identificadores han sido definidos
-antes):
-    </p>
-
-
-    <p><pre>
-COGE CERILLAS
-&nbsp;&nbsp;&nbsp;&nbsp;AT 1 ; sust(IF_jugadorEnLlevando) ; sust(locBiblio)
-&nbsp;&nbsp;&nbsp;&nbsp;CARRIED 2 ; sust(objCerillas)
-&nbsp;&nbsp;&nbsp;&nbsp;MESSAGE 34 ; sust(msgCoges_las_cerillas_desc)
-&nbsp;&nbsp;&nbsp;&nbsp;AUTOG
-&nbsp;&nbsp;&nbsp;&nbsp;DONE
-    </pre></p>
-
-    <p>
-N&oacute;tese que cada l&iacute;nea (al margen de la primera) debe indicarse con un '+'.
-Cada vez que se a&ntilde;ade una l&iacute;nea con (+ "xxxxx"), el contenido de la
-macrosustituci&oacute;n se actualiza con el nuevo texto, m&aacute;s el antiguo. No se a&ntilde;ade nada m&aacute;s,
-exceptuando un cambio de l&iacute;nea. Es decir, cada vez que realmente se a&ntilde;ade un
-nuevo
-contenido a la macro, &eacute;ste aparecer&aacute; en una nueva l&iacute;nea.
-    </p>
-
-
-    
-    
-    <p><b>NOTA: </b><i>La sintaxis indicada es necesariamente as&iacute;: el nombre de la
-macro, uno o m&aacute;s espacios, par&eacute;ntesis, espacios (o no), argumento de la macro, y sin
-espacios, una coma o un cierre de par&eacute;ntesis.
-    </i>
-
-
-    </p>
-
-
-  </li>
-
-
-</ul>
-
-
-
-
-<p>
-</p>
-
-
-<h4>Realizaci&oacute;n de reemplazos</h4>
-
-
-
-<p>
-No se utiliza ninguna sintaxis especial. Como compatibilidad hacia atr&aacute;s,
-se puede colocar "&amp;&amp;" antes de los identificadores, pero no es necesario.
-Para reemplazar el uso habitual de n&uacute;meros, es decir:
-</p>
-
-
-<p>
-<code>
-CARRIED   7; llevas la linterna
-</code>
-</p>
-
-
-<p>
-por un uso de m&aacute;s alto nivel:
-</p>
-
-
-<p>
-<pre>
-<b>/OTX</b>
+    **/LTX**
+    **/1** = locBiblio
+    La biblioteca de esta gran casa.
+        </pre>
+
+    Más tarde, puede reemplazarse con:
+
+    <pre>ABRE PUERTA
+        AT biblio
+        PRESENT llave
+        EQ flgPuerta_abierta 1
+        MESSAGE msgPuerta_abierta_desc
+        DONE
+        </pre>
+
+*   msg = mensaje  
+    Se define en la sección de mensajes. Permite referirse a un mensaje (un número de 0 a 2^31) mediante un identificador.
+
+    <pre>**/MTX**
+    **/1**
+    #define msg msgPuerta_abierta_desc 1
+    Has abierto la puerta
+        </pre>
+
+    Más tarde, puede reemplazarse con:
+
+    <pre>ABRE PUERTA
+        AT biblio
+        PRESENT llave
+        EQ flgPuerta_abierta 1
+        MESSAGE msgPuerta_abierta_desc
+        DONE
+        </pre>
+
+*   snd = sonido (se reproduce mediante el condacto _BEEP_)  
+    Se define en la sección denominada DEF (ya que no está asociado ni a una localidad ni a ninguna otra entidad).  
+    La zona DEF es la zona situada entre el comienzo del fichero y la línea `/CTL`. Es decir, el comienzo del fichero. Permite referirse a un sonido (un número de 0 a 2^31) mediante un identificador.
+
+    <pre>#define snd puerta_abriendose.mod = 0
+    **/CTL**
+        </pre>
+
+    Más tarde, puede reemplazarse con:
+
+    <pre>ABRE PUERTA
+        AT locBiblio
+        PRESENT objLlave
+        EQ flgPuerta_abierta 1
+        MESSAGE msgPuerta_abierta_desc
+        BEEP puerta_abriendose.mod 0
+        DONE
+        </pre>
+
+*   msc = música ambiental (se reproduce automáticamente al entrar en la localidad)  
+    Se define en la sección de localidades. Permite referirse a un fichero de música asociado a una localidad (un número de 0 a 255) mediante un identificador.
+
+    <pre>**/LTX**
+    **/1** = locBiblio
+    #define msc biblio.mod = 1
+    La biblioteca de esta gran casa.
+        </pre>
+
+    Ó, también:
+
+    <pre>**/LTX**
+    **/1** = locBiblio(biblio.mod)
+    La biblioteca de esta gran casa.
+        </pre>
+
+    Ó, incluso:
+
+    <pre>**/LTX**
+    **/1** = locBiblio(biblio.mod, biblio.jpg)
+    La biblioteca de esta gran casa.
+        </pre>
+
+    La música será reproducida al entrar en la habitación _locBiblio_. Nótese que el identificador **debe** coincidir con el nombre del fichero.
+
+*   pic = gráfico (se pinta automáticamente al entrar en la localidad) Se define en la sección de localidades. Permite referirse a un gráfico para una localidad (un número de 0 a 255) mediante un identificador.
+
+    <pre>**/LTX**
+    **/1** = locBiblio
+    #define msc biblio.mod = 1
+    #define pic biblio.jpg = 1
+    La biblioteca de esta gran casa.
+        </pre>
+
+    O, también:
+
+    <pre>**/LTX**
+    **/1** = locBiblio(biblio.jpg)
+    La biblioteca de esta gran casa.
+        </pre>
+
+    O, incluso:
+
+    <pre>**/LTX**
+    **/1** = locBiblio(biblio.jpg, biblio.mod)
+    La biblioteca de esta gran casa.
+        </pre>
+
+    El gráfico será pintado al entrar en la habitación _locBiblio_. Nótese que el identificador **debe** coincidir con el nombre del fichero.
+
+*   grf = gráfico (no está relacionado con ninguna localidad)  
+    Se define en la sección denominada DEF (ya que no está asociado ni a una localidad ni a ninguna otra entidad).  
+    La zona DEF es la zona situada entre el comienzo del fichero y la línea `/CTL`. Es decir, el comienzo del fichero. Permite referirse a un gráfico (un número de 0 a 2^31) mediante un identificador.
+
+    <pre>#define grf puerta_abierta.jpg = 1
+    **/CTL**
+        </pre>
+
+    Más tarde, puede reemplazarse con:
+
+    <pre>ABRE PUERTA
+        AT locBiblio
+        PRESENT objLlave
+        EQ flgPuerta_abierta_sw 1
+        MESSAGE msgPuerta_abierta_desc
+        PICTURE puerta_abierta.jpg
+        BEEP puerta_abriendose_snd 0
+        ANYKEY
+        DESC
+        DONE
+        </pre>
+
+    **Nota:** _el código 0 se refiere siempre al gráfico que se pinta cuando el jugador está a oscuras (de existir)._
+
+*   const = constante (no guarda relación con objetos, localidades ...)  
+    Se define en la sección denominada DEF (ya que no está asociado ni a una localidad ni a ninguna otra entidad), o bien en cualquier sección /PRO. Es posible no dar ningún valor a la constante, en cuyo caso pasa a valer cero.
+
+    <pre>#define const ALTA_RES
+    **/CTL**
+    **/PRO** 0
+    #define const NUM_MAX_OBJETOS = 5
+        </pre>
+
+    Más tarde, puede reemplazarse con:
+
+    <pre>COGE _
+        LT num_objetos_en_jugador NUM_MAX_OBJETOS
+        AUTOG
+        DONE
+        </pre>
+
+*   macro = macrosustitución (no guarda relación con objetos, localidades ...)  
+    Se define en la sección denominada DEF (ya que no está asociado ni a una localidad ni a ninguna otra entidad), o bien en cualquier sección /PRO.
+
+    <pre>**/PRO** 0
+    #define macro IF_jugadorEnLlevando "AT %1"
+        + "CARRIED %2"
+        </pre>
+
+    Más tarde, puede reemplazarse con:
+
+    <pre>COGE CERILLAS
+        IF_jugadorEnLlevando (locBiblio, objCerillas)
+        MESSAGE msgCoges_las_cerillas_desc
+        AUTOG
+        DONE
+        </pre>
+
+    Es sustituido por:
+
+    <pre>COGE CERILLAS
+        AT locBiblio
+        CARRIED objCerillas 
+        MESSAGE msgCoges_las_cerillas_desc
+        AUTOG
+        DONE
+        </pre>
+
+    Y, finalmente, por (suponiendo que los identificadores han sido definidos antes):
+
+    <pre>COGE CERILLAS
+        AT 1 ; sust(IF_jugadorEnLlevando) ; sust(locBiblio)
+        CARRIED 2 ; sust(objCerillas)
+        MESSAGE 34 ; sust(msgCoges_las_cerillas_desc)
+        AUTOG
+        DONE
+        </pre>
+
+    Nótese que cada línea (al margen de la primera) debe indicarse con un '+'. Cada vez que se añade una línea con (+ "xxxxx"), el contenido de la macrosustitución se actualiza con el nuevo texto, más el antiguo. No se añade nada más, exceptuando un cambio de línea. Es decir, cada vez que realmente se añade un nuevo contenido a la macro, éste aparecerá en una nueva línea.
+
+    **NOTA:** _La sintaxis indicada es necesariamente así: el nombre de la macro, uno o más espacios, paréntesis, espacios (o no), argumento de la macro, y sin espacios, una coma o un cierre de paréntesis._
+
+#### Realización de reemplazos
+
+No se utiliza ninguna sintaxis especial. Como compatibilidad hacia atrás, se puede colocar "&&" antes de los identificadores, pero no es necesario. Para reemplazar el uso habitual de números, es decir:
+
+`CARRIED 7; llevas la linterna`
+
+por un uso de más alto nivel:
+
+<pre>**/OTX**
 ; ...
-<b>/7</b> = objLinterna
+**/7** = objLinterna
 Una linterna roja.
 ; ...
-&nbsp;&nbsp;&nbsp;&nbsp;CARRIED  objLinterna ; llevas la linterna
+    CARRIED  objLinterna ; llevas la linterna
 </pre>
-</p>
 
+... suponiendo que se haya _#definido_ el objeto 7 como objLinterna, tal y como se muestra en el ejemplo.
 
-<p>
-... suponiendo que se haya <i>#definido</i> el objeto 7 como objLinterna, tal y
-como se muestra en el ejemplo.
-</p>
+Finalmente, txtPAWS efectuaría el reemplazo, es decir, lo traduciría como:
 
-
-<p>
-Finalmente, txtPAWS efectuar&iacute;a el reemplazo, es decir, lo traducir&iacute;a como:
-</p>
-
-
-<p>
-<pre>
-<b>/OTX</b>
+<pre>**/OTX**
 ; ...
-<b>/7</b>
+**/7**
 Una linterna roja.
 ; ...
-&nbsp;&nbsp;&nbsp;&nbsp;CARRIED  7 ; llevas la linterna ; sust(objLinterna)
+    CARRIED  7 ; llevas la linterna ; sust(objLinterna)
 </pre>
-</p>
 
+**NOTA:** _Es IMPORTANTE que haya un espacio delimitando el final del identificador, antes del ';', es decir, del comentario, si éste existe._
 
-<p>
-<b>NOTA:</b> <i>Es IMPORTANTE que haya un espacio delimitando el final del
-identificador,
-antes del ';',  es decir, del comentario, si &eacute;ste existe.</i>
-</p>
+##### El vocabulario
 
+Además, el vocabulario del juego es parseado e incorporado al espacio de nombres del juego. Así, si en el vocabulario del juego (sección /VOC) hay una entrada del tipo:
 
-<p>
-</p>
-
-
-<h5>El vocabulario</h5>
-
-
-Adem&aacute;s, el vocabulario del juego es parseado e incorporado al
-espacio de nombres del juego. As&iacute;, si en el vocabulario del
-juego (secci&oacute;n /VOC) hay una entrada del tipo:
-
-<p>
-<pre>
-<b>/VOC</b>
-; ... m&aacute;s cosas
-&nbsp;&nbsp;&nbsp;&nbsp;cuchillo noun 2
-; ... m&aacute;s cosas
+<pre>**/VOC**
+; ... más cosas
+    cuchillo noun 2
+; ... más cosas
 </pre>
-</p>
 
+... entonces el identificador `_voc_cuchillo` estará disponible, y será sustituído, cuando se encuentre, por el valor 2.
 
-<p>
-... entonces el identificador <code>_voc_cuchillo</code> estar&aacute; disponible, y ser&aacute; sustitu&iacute;do, cuando se encuentre, por el valor 2.
-</p>
+## Compilación condicional
 
-<h2>Compilaci&oacute;n condicional</h2>
+Es posible, al igual que en muchos otros preprocesadores, indicar código que puede ser compilado y código que no va a serlo en ningún caso. Un ejemplo práctico podría ser que quisiéramos tener dos versiones de una misma aventura: una con gráficos de alta resolución y otra con gráficos de baja resolución. Por ejemplo, en la sección DEF:
 
-
-
-<p>Es posible, al igual que en muchos otros preprocesadores, indicar
-c&oacute;digo que puede ser compilado y c&oacute;digo que no va a serlo
-en ning&uacute;n caso. Un ejemplo pr&aacute;ctico podr&iacute;a ser que
-quisi&eacute;ramos tener dos versiones de una misma aventura: una con
-gr&aacute;ficos de alta resoluci&oacute;n y otra con gr&aacute;ficos de
-baja resoluci&oacute;n. Por ejemplo, en la secci&oacute;n DEF:
-</p>
-
-
-<p>
-<pre>
-#define const ALTA_RES
+<pre>#define const ALTA_RES
 #ifdef ALTA_RES
-&nbsp;&nbsp;&nbsp;&nbsp;#define grf intro_ar.jpg = 1
+    #define grf intro_ar.jpg = 1
 #else
-&nbsp;&nbsp;&nbsp;&nbsp;#define grf intro_br.jpg = 1
+    #define grf intro_br.jpg = 1
 #endif
-<b>/CTL</b>
-; ... m&aacute;s cosas
+**/CTL**
+; ... más cosas
 </pre>
-</p>
 
+Nótese que este ejemplo hace uso de una nueva característica que consiste en permitir la definición de constantes sin asignarles valor, pasando a valer cero. Es posible comentar la línea que define ALTA_RES, y de esta forma se elegirá el fichero intro_br.jog, en lugar de intro_ar.jpg
 
-<p>N&oacute;tese que este ejemplo hace uso de una nueva
-caracter&iacute;stica que consiste en permitir la definici&oacute;n de
-constantes sin asignarles valor, pasando a valer cero.
-Es posible comentar la l&iacute;nea que define ALTA_RES, y de esta
-forma se elegir&aacute; el fichero intro_br.jog, en lugar de
-intro_ar.jpg
-</p>
+Nótese que #ifdef, tiene su correspondencia complementaria en #ifndef, que hace que se compilen las instrucciones si un identificador NO está definido.
 
-
-<p>
-N&oacute;tese que #ifdef, tiene su correspondencia complementaria en #ifndef, que
-hace que se compilen las instrucciones si un identificador NO est&aacute; definido.
-</p>
-
-
-<p>
 El conjunto de instrucciones de preprocesador soportadas son las siguientes:
-</p>
 
+`#ifdef  
+#ifndef  
+#else  
+#endif`
 
-<p>
-<code>
-#ifdef
-<br>
+## Historial de cambios y agradecimientos
 
+Debo agradecer, especialmente, a dos personas, el desarrollo de txtPAWS. <u>Yokiyoki</u> acogió con alegría este proyecto, me animó a mejorarlo y lo incluyó rápidamente entre los "complementos oficiales" de Paguaglús. Me sugirió mejoras, y lo testeó en varias ocasiones con muy interesantes comentarios. También <u>Uto</u>, que hizo lo mismo que Yokiyoki, pero con Superglús en esta ocasión, incluyéndolo entusiásticamente "de serie" en el paquete, como "complemento oficial", por considerarlo "muy útil". Además, <u>Uto</u> es hoy por hoy casi el <u>betatester</u> oficial, sugiriendo mejoras y encontrando bugs (cada vez menos, afortunadamente) a resolver.
 
-#ifndef
-<br>
+Gracias también a todos aquellos que desarrolláis con _txtPAWS_ como preprocesador, y que por tanto estáis de acuerdo en no utilizar _lápiz y papel_ para vuestras aventuras. Este pequeño programa está dedicado a vosotros.
 
-
-#else
-<br>
-
-
-#endif
-</code>
-</p>
-
-
-<p>
-
-
-
-
-</p>
-
-
-<h2>Historial de cambios y agradecimientos</h2>
-
-
-
-<p>
-Debo agradecer, especialmente, a dos personas, el desarrollo de
-txtPAWS. <u>Yokiyoki</u> acogi&oacute; con alegr&iacute;a este proyecto, me anim&oacute; a mejorarlo
-y lo incluy&oacute; r&aacute;pidamente entre los "complementos oficiales" de Paguagl&uacute;s. Me sugiri&oacute;
-mejoras, y lo teste&oacute; en varias ocasiones con muy interesantes comentarios.
-Tambi&eacute;n <u>Uto</u>, que hizo lo mismo que Yokiyoki, pero con Supergl&uacute;s en esta
-ocasi&oacute;n, incluy&eacute;ndolo entusi&aacute;sticamente "de serie" en el paquete, como "complemento
-oficial", por considerarlo "muy &uacute;til". Adem&aacute;s, <u>Uto</u> es hoy por hoy casi el
-<u>betatester</u> oficial, sugiriendo mejoras y encontrando bugs (cada vez
-menos, afortunadamente) a resolver.
-</p>
-
-
-<p>Gracias tambi&eacute;n a todos aquellos que desarroll&aacute;is con <i>txtPAWS</i> como
-preprocesador, y que por tanto est&aacute;is de acuerdo en
-no utilizar <i>l&aacute;piz y papel</i> para vuestras aventuras. Este peque&ntilde;o programa est&aacute; dedicado a vosotros.
-</p>
-
-
-<p>
 <table style="width: 100%;" border="1" cellpadding="5" cellspacing="5">
 
+<tbody>
 
+<tr>
 
-  <tbody>
+<td style="width: 33%;">Versión 0.1</td>
 
+<td>Permite sustituciones de localidades, mensajes, objetos y banderas.</td>
 
-    <tr>
+</tr>
 
+<tr>
 
+<td width="33%">Versión 0.5</td>
 
-      <td style="width: 33%;">Versi&oacute;n 0.1</td>
+<td>Añade las posibilidad de sustituir gráficos y música. Los identificadores son ("msc","pic", "grf", "snd")), correspondientes con gráficos y música por habitación, gráficos "libres" y efectos sonoros "libres". Genera el fichero de recursos automáticamente.</td>
 
+</tr>
 
+<tr>
 
-      <td>Permite sustituciones de localidades, mensajes, objetos y banderas.
-      </td>
+<td>Versión 0.6</td>
 
+<td>Añade las posibilidad de definir constantes con "const" como clave. Permite definir objetos en /OTX.</td>
 
+</tr>
 
-    </tr>
+<tr>
 
+<td>Versión 0.7</td>
 
-    <tr>
+<td>Corrige varios bugs, introduciendo otro.</td>
 
+</tr>
 
+<tr>
 
-      <td width="33%">Versi&oacute;n 0.5</td>
+<td>Versión 0.71</td>
 
+<td>Corrige un bug introducido en una versión anterior: al eliminar los espacios en blanco antes de cada línea, que hacía que las tablas de procesos fueran incompilables, ya que cada entrada debe empezar en la primera columna, y no volver a esa columna hasta la siguiente entrada.</td>
 
+</tr>
 
-      <td>A&ntilde;ade las posibilidad de sustituir gr&aacute;ficos y m&uacute;sica.
-                           Los identificadores son ("msc","pic", "grf", "snd")), correspondientes
-                           con gr&aacute;ficos y m&uacute;sica por habitaci&oacute;n, gr&aacute;ficos "libres" y efectos
-                           sonoros "libres".
-                           Genera el fichero de recursos autom&aacute;ticamente.
-      </td>
+<tr>
 
+<td>Versión 0.75</td>
 
+<td>Introduce la posibilidad de definir constantes de texto, no sólo numéricas, con nombre "macro". El nombre es debido a que la siguiente versión estable, la 0.8 contendrá macros similares al del preprocesador de C.</td>
 
-    </tr>
+</tr>
 
+<tr>
 
-    <tr>
+<td>Versión 0.76</td>
 
+<td>Corrige un pequeño bug que se producía al descartar el resto de la línea cuando ésta contenía un /21, /CTL, ... es decir, un cambio de estado. Afectaba sobre todo a los objetos, que suelen definirse cada uno de ellos en una sola línea, y que no obtenían sus sustituciones realizadas.</td>
 
+</tr>
 
-      <td>Versi&oacute;n 0.6</td>
+<tr>
 
+<td>Versión 0.8</td>
 
+<td>Corrección de varios bugs pequeños no detectados desde la inclusión de la posibilidad de macrosustituciones, en la versión 0.75\. El código ahora ha sido revisado para que no sea posible que el preprocesador aborte debido a un error de sobreescritura en memoria, posibilidad que no había sucedido hasta ahora, pero ...  
+Como adiciones:
 
-      <td>A&ntilde;ade las posibilidad de definir constantes con "const" como clave.
-                           Permite definir objetos en /OTX.
-      </td>
+2.  se mejoran los mensajes de error
+3.  se añade la posibilidad de que una macro ocupe varias líneas
+4.  se añaden los parámetros a las macros
+5.  ya no es necesario colocar "&&" antes de los identificadores
 
+</td>
 
+</tr>
 
-    </tr>
+<tr>
 
+<td>Versión 0.85</td>
 
-    <tr>
+<td>Corrección de varios bugs.</td>
 
+</tr>
 
+<tr>
 
-      <td>Versi&oacute;n 0.7</td>
+<td>Versión 0.9</td>
 
+<td>Varios cambios, de ellos el más importante es que ahora es posible reemplazar identificadores pegados a una barra, y el reemplazo se hace antes de considerar ninguna estructura de control, por lo que es mucho más útil.  
+Como adiciones:
 
+2.  se puede poner #define y ##define, ##include e #include
+3.  define, include y el resto de palabras clave ya no son sensibles al contexto
+4.  arreglado algún bug (sustituir con '@' pegado, por ejemplo)
+5.  es posible definir mensaje, identificadores ... etc, cuando se definen en PAWS, /1 = casa, por ejemplo.
+6.  Se completa la documentación.
 
-      <td>Corrige varios bugs, introduciendo otro.
-      </td>
+</td>
 
+</tr>
 
+<tr>
 
-    </tr>
+<td>Versión 0.91</td>
 
+<td>Se añade la posibilidad de definir gráficos y sonido de manera directa. Se corrige algún pequeño bug. Se añade el soporte de empleo de txtPAWS para Inform.</td>
 
-    <tr>
+</tr>
 
+<tr>
 
+<td>Versión 0.92</td>
 
-      <td>Versi&oacute;n 0.71</td>
+<td>El vocabulario es parseado automáticamente e introducido en uno de los espacios de nombres. Por ejemplo, si cuchillo es definido como "nombre", es decir, "cuchillo noun 2", entonces estará disponible el identificador _voc_cuchillo con el valor 2.</td>
 
+</tr>
 
+<tr>
 
-      <td>Corrige un bug introducido en una versi&oacute;n anterior: al eliminar
-los espacios en blanco antes de cada l&iacute;nea, que hac&iacute;a que las tablas de
-procesos fueran incompilables, ya que cada entrada debe empezar en la
-primera columna, y no volver a esa columna hasta la siguiente entrada.
-      </td>
+<td>Versión 1.00</td>
 
+<td>Comprueba que, para gráficos y sonidos, no haya más de un item con el mismo identificador. Añade compilación condicional con #ifdef/#ifndef, #else y #endif. Permite definir directorios donde buscar los ficheros de recursos, y especificar, PATH incluído, el directorio final. Añade soporte para caracteres especiales en identificadores.</td>
 
+</tr>
 
-    </tr>
+<tr>
 
+<td>Versión 1.2</td>
 
-    <tr>
+<td>Se añade un soporte para internacionalización, por ahora con español e inglés, pero dejándolo abierto, de manera que se pueda fácilmente, modificando msg.h y msg.cpp, añadir nuevas traducciones.  
+Nuevos formatos para ficheros de recursos: añadido el soporte para SVG, MP3, OGM y OGG. Además, ahora los errores con los ficheros de recursos (que no se encuentren o que no se correspondan con un tipo soportado), han ascendido de categoría hasta generarse un error de compilación.</td>
 
+</tr>
 
+<tr>
 
-      <td>Versi&oacute;n 0.75</td>
+<td align="undefined" valign="undefined">Versión 1.21</td>
 
+<td align="undefined" valign="undefined">Corrección de errores: debido a un pequeño error, la inclusión de los archivos en el controlador no funcionaba si la extensión no iba en mayúsculas. En el blc, el nombre del archivo ULX se generaba incorrectamente, ya que faltaba un punto entre el nombre y la extensión. El nombre de recurso para OGG ha cambiado respecto a las previsiones iniciales, y ahora es OGGV, aspecto contemplado ahora.</td>
 
+</tr>
 
-      <td>Introduce la posibilidad de definir constantes de texto, no s&oacute;lo num&eacute;ricas,
-con nombre "macro". El nombre es debido a que la siguiente versi&oacute;n estable, la
-0.8 contendr&aacute; macros similares al del preprocesador de C.
-      </td>
+<tr>
 
+<td style="text-align: left;" valign="middle">Versión 1.22</td>
 
+<td style="text-align: justify;" valign="middle">Corrección de errores: un pequeño error hacía que el programa se colgase si se hacía una definición en la sección de mensajes del sistema. No se permiten (se ignoran) sustituciones en el vocabulario.  
+Nuevas características: tras la traducción, txtPAWS hace un chequeo semántico sobre los identificados empleados por el usuario, de manera que no puedan coincidir con un condacto o una palabra de vocabulario.</td>
 
-    </tr>
+</tr>
 
+<tr>
 
-    <tr>
+<td style="text-align: left;" valign="middle">Versión 1.27</td>
 
+<td style="text-align: justify;" valign="middle">Corrección de errores.</td>
 
+</tr>
 
-      <td>Versi&oacute;n 0.76</td>
+</tbody>
 
-
-
-      <td>Corrige un peque&ntilde;o bug que se produc&iacute;a al
-descartar el resto de la l&iacute;nea cuando &eacute;sta
-conten&iacute;a un /21, /CTL, ... es decir, un cambio de estado.
-Afectaba sobre todo a los objetos, que suelen definirse cada uno de
-ellos en una sola l&iacute;nea, y que no obten&iacute;an sus
-sustituciones realizadas.
-      </td>
-
-
-
-    </tr>
-
-
-    <tr>
-
-
-
-      <td>Versi&oacute;n 0.8</td>
-
-
-
-      <td>Correcci&oacute;n de varios bugs peque&ntilde;os no
-detectados desde la inclusi&oacute;n de la posibilidad de
-macrosustituciones, en la versi&oacute;n 0.75. El c&oacute;digo ahora
-ha sido revisado para que no sea posible que el preprocesador aborte
-debido a un error
-de sobreescritura en memoria, posibilidad que no hab&iacute;a sucedido
-hasta ahora, pero ...
-      <br>
-
-
-Como adiciones: 
-      
-      
-      <ol>
-
-
-
-        
-        
-        <p></p>
-
-
-        <li>se mejoran los mensajes de error
-          
-          
-          <p></p>
-
-
-        </li>
-
-
-        <li>se a&ntilde;ade la posibilidad de que una macro ocupe varias l&iacute;neas
-          
-          
-          <p></p>
-
-
-        </li>
-
-
-        <li>se a&ntilde;aden los par&aacute;metros a las macros
-          
-          
-          <p></p>
-
-
-        </li>
-
-
-        <li>ya no es necesario colocar "&amp;&amp;" antes de los identificadores
-        </li>
-
-
-      
-      
-      </ol>
-
-
-
-      </td>
-
-
-
-    </tr>
-
-
-
-    <tr>
-
-
-      <td>Versi&oacute;n 0.85</td>
-
-
-
-      <td>Correcci&oacute;n de varios bugs.
-      </td>
-
-
-
-    </tr>
-
-
-
-    <tr>
-
-
-
-      <td>Versi&oacute;n 0.9</td>
-
-
-
-      <td>Varios cambios, de ellos el m&aacute;s importante es que ahora
-es posible reemplazar identificadores pegados a una barra, y
-el reemplazo se hace antes de considerar ninguna estructura de control,
-por lo que es mucho m&aacute;s &uacute;til.
-      <br>
-
-
-Como adiciones: 
-      
-      
-      <ol>
-
-
-
-        
-        
-        <p></p>
-
-
-        <li>se puede poner #define y ##define, ##include e #include
-          
-          
-          <p></p>
-
-
-        </li>
-
-
-        <li>define, include y el resto de palabras clave ya no son sensibles al contexto
-          
-          
-          <p></p>
-
-
-        </li>
-
-
-        <li>arreglado alg&uacute;n bug (sustituir con '@' pegado, por ejemplo)
-          
-          
-          <p></p>
-
-
-        </li>
-
-
-        <li>es posible definir mensaje, identificadores ... etc, cuando se definen
-en PAWS, /1 = casa, por ejemplo.
-          
-          
-          <p></p>
-
-
-        </li>
-
-
-        <li>Se completa la documentaci&oacute;n.
-        </li>
-
-
-      
-      
-      </ol>
-
-
-      </td>
-
-
-    </tr>
-
-
-
-    <tr>
-
-
-
-      <td>Versi&oacute;n 0.91</td>
-
-
-
-      <td>Se a&ntilde;ade la posibilidad de definir gr&aacute;ficos y sonido de manera directa.
-Se corrige alg&uacute;n peque&ntilde;o bug. Se a&ntilde;ade el soporte de empleo de txtPAWS para Inform.
-      </td>
-
-
-
-    </tr>
-
-
-
-    <tr>
-
-
-
-      <td>Versi&oacute;n 0.92</td>
-
-
-
-      <td>El vocabulario es parseado autom&aacute;ticamente e
-introducido en uno de los espacios de nombres. Por ejemplo, si cuchillo
-es definido como "nombre", es decir, "cuchillo noun 2", entonces
-estar&aacute; disponible el identificador _voc_cuchillo con el valor 2.
-      </td>
-
-
-
-    </tr>
-
-
-
-    <tr>
-
-
-
-      <td>Versi&oacute;n 1.00</td>
-
-
-
-      <td>Comprueba que, para gr&aacute;ficos y sonidos, no haya
-m&aacute;s de un item con el mismo identificador. A&ntilde;ade
-compilaci&oacute;n condicional con #ifdef/#ifndef, #else y #endif.
-Permite definir directorios donde buscar los ficheros de recursos, y
-especificar, PATH inclu&iacute;do, el directorio final. A&ntilde;ade
-soporte para caracteres especiales en identificadores.
-      </td>
-
-
-
-    </tr>
-
-
-    <tr>
-
-
-      <td>Versi&oacute;n 1.2</td>
-
-
-      <td>Se a&ntilde;ade un soporte para internacionalizaci&oacute;n,
-por ahora con espa&ntilde;ol e ingl&eacute;s, pero dej&aacute;ndolo
-abierto, de manera que se pueda f&aacute;cilmente, modificando msg.h y
-msg.cpp, a&ntilde;adir nuevas traducciones.<br>
-
-
-Nuevos formatos para ficheros de recursos: a&ntilde;adido el soporte
-para SVG, MP3, OGM y OGG. Adem&aacute;s, ahora los errores con los
-ficheros de recursos (que no se encuentren o que no se correspondan con
-un tipo soportado), han ascendido de categor&iacute;a hasta generarse
-un error de compilaci&oacute;n.</td>
-
-
-    </tr>
-    <tr>
-      <td align="undefined" valign="undefined">Versi&oacute;n 1.21</td>
-      <td align="undefined" valign="undefined">Correcci&oacute;n de
-errores: debido a un peque&ntilde;o error, la inclusi&oacute;n de los
-archivos en el controlador no funcionaba si la extensi&oacute;n no iba
-en may&uacute;sculas. En el blc, el nombre del archivo ULX se generaba
-incorrectamente, ya que faltaba un punto entre el nombre y la
-extensi&oacute;n. El nombre de recurso para OGG ha cambiado respecto a
-las previsiones iniciales, y ahora es OGGV, aspecto contemplado ahora.</td>
-    </tr><tr><td style="text-align: left;" valign="middle">Versi&oacute;n 1.22</td><td style="text-align: justify;" valign="middle">Correcci&oacute;n
-de errores: un peque&ntilde;o error hac&iacute;a que el programa se
-colgase si se hac&iacute;a una definici&oacute;n en la secci&oacute;n
-de mensajes del sistema. No se permiten (se ignoran) sustituciones en
-el vocabulario.<br>Nuevas caracter&iacute;sticas: tras la
-traducci&oacute;n, txtPAWS hace un chequeo sem&aacute;ntico sobre los
-identificados empleados por el usuario, de manera que no puedan
-coincidir con un condacto o una palabra de vocabulario.</td></tr>
-
-
-<td style="text-align: left;" valign="middle">Versi&oacute;n 1.27</td><td style="text-align: justify;" valign="middle">Correcci&oacute;n de errores.
-</td></tr>
-  
-  </tbody>
 </table>
 
+## Bugs y dudas
 
+Ante cualquier error, consultar la línea en el fichero _.txp, .txi, .txp.log y txi.log_. El programa genera dos ficheros, el _.txi_ donde están todos los ficheros _txp_ ya incluidos, y el _sce_, cuando ya se han hecho todas las sustituciones. Además, genera otros logs, que describen todos los procesos que realiza.
 
+Si el error sigue sin explicación, consultar el _SCE_ y el log del _TXI_: ahí se han anotado todas las sustituciones e inclusiones realizadas.
 
+Para cualquier duda o bug encontrado:  
+[Baltasar](mailto:baltasarq@gmail.com)
 
+## Comentarios técnicos
 
+### Compilación
 
-</p>
-
-
-<p>
-</p>
-<h2>Bugs y dudas</h2>
-
-
-
-Ante cualquier error, consultar la l&iacute;nea en el fichero <i>.txp, .txi, .txp.log
-y txi.log</i>. El programa genera dos ficheros, el <i>.txi</i> donde est&aacute;n todos los
-ficheros <i>txp</i> ya incluidos, y el <i>sce</i>, cuando ya se han hecho todas las sustituciones.
-Adem&aacute;s, genera otros logs, que describen todos los procesos que realiza.
-<p>
-Si el error sigue sin explicaci&oacute;n, consultar el <i>SCE</i> y el log del <i>TXI</i>: ah&iacute; se han anotado
-todas las sustituciones e inclusiones realizadas.
-</p>
-
-
-<p>
-Para cualquier duda o bug encontrado:<br>
-
-
-
-        <a href="mailto:baltasarq@gmail.com">Baltasar</a>
-
-</p>
-
-
-<h2>Comentarios t&eacute;cnicos</h2>
-
-
-
-<p>
-</p>
-
-
-<h3>Compilaci&oacute;n</h3>
-
-
-
-<p>
 Para compilar este programa en Linux (o en Windows, con mingw):
-</p>
 
+`$ g++ txtpaws.cpp persistente.cpp msg.cpp stringman.cpp -otxtpaws`
 
-<p>
-<code>
-$ g++ txtpaws.cpp persistente.cpp msg.cpp stringman.cpp -otxtpaws
-</code>
-</p>
+Alternativamente,
 
+<pre>$ make</pre>
 
-<p>Alternativamente,</p><pre>$ make</pre><p>
 Para compilar este programa en Windows, con Borland C++ Builder:
-</p>
 
+`c:\> bcc32 txtpaws.cpp persistente.cpp msg.cpp stringman.cpp`
 
-<p>
-<code>
-c:\&gt; bcc32 txtpaws.cpp persistente.cpp msg.cpp stringman.cpp
-</code>
-</p><h3>Integraci&oacute;n con otros programas</h3>
+### Integración con otros programas
 
+Este preprocesador puede integrarse (está especialmente pensado para ello) en cualquier otra herramienta. Al final del fichero "txtpaws.cpp" se encuentra el código que permite que txtpaws sea una herramienta de consola. De querer integrarlo, probablemente en una herramienta gráfica, basta estudiar esta parte del código para saber cómo invocar a los objetos que realizan el proceso. También será necesario comentar la línea, al principio de txtpaws.cpp:
 
+`#define __TEXT__UI // Ejecución en línea de comando`
 
-<p>
-Este preprocesador puede integrarse (est&aacute; especialmente pensado para ello) en cualquier otra
-herramienta. Al final del fichero "txtpaws.cpp" se encuentra el c&oacute;digo que permite
-que txtpaws sea una herramienta de consola. De querer integrarlo,
-probablemente en una herramienta gr&aacute;fica, basta estudiar esta
-parte del c&oacute;digo para saber c&oacute;mo invocar a los objetos que realizan el proceso.
-Tambi&eacute;n ser&aacute; necesario comentar la l&iacute;nea, al principio de txtpaws.cpp:
-</p>
+Concretamente, existen dos funciones a proporcionar (al margen del `main()`, el punto de entrada):
 
+*   `void porPantalla(const string &s);`
 
-<p>
-<code>
-#define __TEXT__UI	// Ejecuci&oacute;n en l&iacute;nea de comando
-</code>
-</p>
+    *   _Permite mostrar un mensaje, normalmente de error, por pantalla. En caso de ser integrada en otra herramienta, la otra herramienta deberá proporcionar esta función._
+*   `void muestraProceso(Scanner *, Parser *);`
 
+    *   _Permite mostrar un mensaje, o realizar cualquier otra acción, cada vez que el parser procesa una línea del fichero del entrada. En caso de ser integrada en otra herramienta, la otra herramienta deberá proporcionar esta función. La función recibe el scanner actual y el parser actual. Nótese que primero se ejecuta un parser para procesar los includes, y a continuación otro para procesar las definiciones y sustituciones._
 
-<p>
-Concretamente, existen dos funciones a proporcionar (al margen del 
-<code>main()</code>, el punto de entrada):
-</p>
-
-
-<ul>
-
-
-
-  
-  
-  <p></p>
-
-
-  <li><code>void porPantalla(const string &amp;s);</code>
-    
-    
-    <ul>
-
-
-      <i>
-      </i>
-      
-      
-      <p></p>
-
-
-      <li><i>Permite mostrar un mensaje, normalmente de error, por pantalla.
-En caso de ser integrada en otra herramienta, la otra herramienta deber&aacute;
-proporcionar esta funci&oacute;n.
-        </i></li>
-
-
-    
-    
-    </ul>
-
-
-
-    
-    
-    <p></p>
-
-
-  </li>
-
-
-  <li><code>void muestraProceso(Scanner *, Parser *);</code>
-    
-    
-    <ul>
-
-
-      <i>
-      </i>
-      
-      
-      <p></p>
-
-
-      <li><i>Permite mostrar un mensaje, o realizar cualquier otra acci&oacute;n,
-cada vez que el parser procesa una l&iacute;nea del fichero del entrada.
-En caso de ser integrada en otra herramienta, la otra herramienta deber&aacute;
-proporcionar esta funci&oacute;n. La funci&oacute;n recibe el scanner actual y el parser
-actual. N&oacute;tese que primero se ejecuta un parser para procesar los includes,
-y a continuaci&oacute;n otro para procesar las definiciones y sustituciones.
-        </i></li>
-
-
-    
-    
-    </ul>
-
-
-
-  </li>
-
-
-</ul>
-
-
-
-<p>
 El siguiente conjunto de funciones puede ser de utilidad:
-</p>
 
+*   `int procesarAventura(int argc, char *argv[]);`
 
-<ul>
+    *   _Procesa totalmente un fichero *.txp, y todos aquellos ficheros *.txp que se incluyan desde el mismo. Genera el fichero *.sce de resultado. Sólo es necesario pasarle un "2" como primer argumento, y un vector de cadenas en el que la segunda es la aventura a procesar. El funcionamiento, de hecho, es el mismo que en línea de comando. Devuelve -1 si ha ocurrido algún error, 0 en otro caso._
+*   `void procError(const Error &e, Scanner *sce, Parser *p);`
 
-
-
-  
-  
-  <p></p>
-
-
-  <li><code>int  procesarAventura(int argc, char *argv[]);</code>
-    
-    
-    <ul>
-
-
-      <i>
-      </i>
-      
-      
-      <p></p>
-
-
-      <li><i>Procesa totalmente un fichero *.txp, y todos aquellos ficheros
-*.txp que se incluyan desde el mismo. Genera el fichero *.sce de resultado.
-S&oacute;lo es necesario pasarle un "2" como primer argumento, y un vector de 
-cadenas en el que la segunda es la aventura a procesar. El funcionamiento,
-de hecho, es el mismo que en l&iacute;nea de comando. Devuelve -1 si ha ocurrido alg&uacute;n
-error, 0 en otro caso.
-        </i></li>
-
-
-    
-    
-    </ul>
-
-
-
-    
-    
-    <p></p>
-
-
-  </li>
-
-
-  <li><code>void procError(const Error &amp;e, Scanner *sce, Parser *p);</code>
-    
-    
-    <ul>
-
-
-      <i>
-      </i>
-      
-      
-      <p></p>
-
-
-      <li><i>Produce, a partir de la informaci&oacute;n pasada, un mensaje de error
-completo llamando a la
-funci&oacute;n <code>porPantalla()</code>. Tambi&eacute;n escribe ese mensaje de error
-en el fichero de log.
-N&oacute;tese que txtPAWS funciona mediante excepciones para detectar las condiciones
-de error, por lo que, a no ser que se use procesarAventura(), ser&aacute; necesario
-a&ntilde;adir al c&oacute;digo una estructura <code>try...catch(const Error &amp;e)</code>. 
-En caso de que se produzca alg&uacute;n error, puede llamarse (<code>dentro de catch()</code>) 
-a est&aacute; funci&oacute;n para que genere el mensaje adecuado.
-        <br>
-
-
-Aunque no se aconseja (porque se pierde mucha
-informaci&oacute;n, como la l&iacute;nea en la que se produjo el error),
-es posible que tanto sce como p sean NULL.
-        </i></li>
-
-
-    
-    
-    </ul>
-
-
-
-
-  </li>
-
-
-</ul>
+    *   _Produce, a partir de la información pasada, un mensaje de error completo llamando a la función `porPantalla()`. También escribe ese mensaje de error en el fichero de log. Nótese que txtPAWS funciona mediante excepciones para detectar las condiciones de error, por lo que, a no ser que se use procesarAventura(), será necesario añadir al código una estructura `try...catch(const Error &e)`. En caso de que se produzca algún error, puede llamarse (`dentro de catch()`) a está función para que genere el mensaje adecuado.  
+        Aunque no se aconseja (porque se pierde mucha información, como la línea en la que se produjo el error), es posible que tanto sce como p sean NULL._
