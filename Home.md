@@ -11,7 +11,8 @@ txtPAWS permite definir identificadores (otro nombre es _etiquetas_, usa el que 
 
 A la hora de definir una localidad, o un objeto, o un mensaje en SCE PAWS, puede aprovecharse para definir un nuevo identificador. Por ejemplo:
 
-<pre>**/LTX**
+```
+**/LTX**
 
 **/0** = lIntro
 ¡Bienvenido a CutreAventura! ... diviértete ,,,
@@ -52,7 +53,7 @@ _  _  AT lIntro
     GOTO lCasa
     DESC
     DONE
-</pre>
+```
 
 La forma definir identificadores (o etiquetas, como quieras llamarlos/as), por tanto, es como sigue, aprovechando el indicador de número de ítem de SCE PAWS;
 
