@@ -589,9 +589,11 @@ Nótese que #ifdef, tiene su correspondencia complementaria en #ifndef, que hace
 
 El conjunto de instrucciones de preprocesador soportadas son las siguientes:
 
-```#ifdef/#ifndef  
+```
+#ifdef/#ifndef  
 #else  
-#endif```
+#endif
+```
 
 ## Historial de cambios y agradecimientos
 
